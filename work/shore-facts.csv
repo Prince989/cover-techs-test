@@ -1,0 +1,397 @@
+fact,value,unit,period_start,period_end,status,source_file,source_place,stated_by,stated_on
+elec.supplier,Kestrin Energy,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,header,Kestrin Energy,2026-11-05
+elec.customer,Lumera Drinks,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,"header; Attn Tomas Reyes, finance",Kestrin Energy,2026-11-05
+elec.account,30-118-4471,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,header,Kestrin Energy,2026-11-05
+elec.meter,EL-7730-1182,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,header,Kestrin Energy,2026-11-05
+elec.bill_number,26-110-0412,,2026-11-05,2026-11-05,verified,IMG_4471.jpg,header,Kestrin Energy,2026-11-05
+elec.bill_date,2026-11-05,,2026-11-05,2026-11-05,verified,IMG_4471.jpg,header,Kestrin Energy,2026-11-05
+elec.period_days,31,day,2026-10-01,2026-10-31,verified,IMG_4471.jpg,billing period line,Kestrin Energy,2026-11-05
+elec.window.day,07:00-24:00,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,footer; day rate window,Kestrin Energy,2026-11-05
+elec.window.night,00:00-07:00,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,footer; night rate window,Kestrin Energy,2026-11-05
+elec.day.previous_kwh,6104552,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Day previous,Kestrin Energy,2026-11-05
+elec.day.current_kwh,6404360,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Day current,Kestrin Energy,2026-11-05
+elec.day.delta_kwh,299808,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Day current minus previous,Kestrin Energy,2026-11-05
+elec.day.read_type,A,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Day read type,Kestrin Energy,2026-11-05
+elec.night.previous_kwh,1337908,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Night previous,Kestrin Energy,2026-11-05
+elec.night.current_kwh,1406759,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Night current,Kestrin Energy,2026-11-05
+elec.night.delta_kwh,68851,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Night current minus previous,Kestrin Energy,2026-11-05
+elec.night.read_type,A,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Night read type,Kestrin Energy,2026-11-05
+elec.demand.kw,985,kW,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Maximum demand,Kestrin Energy,2026-11-05
+elec.demand.read_type,R,,2026-10-01,2026-10-31,verified,IMG_4471.jpg,meter readings; Maximum demand read type,Kestrin Energy,2026-11-05
+elec.rate.day,0.138,USD/kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Day energy rate,Kestrin Energy,2026-11-05
+elec.rate.night,0.088,USD/kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Night energy rate,Kestrin Energy,2026-11-05
+elec.rate.standing,14.00,USD/day,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Standing charge rate,Kestrin Energy,2026-11-05
+elec.rate.demand,8.50,USD/kW,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Demand charge rate,Kestrin Energy,2026-11-05
+elec.charge.day.quantity_kwh,299808,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Day energy quantity,Kestrin Energy,2026-11-05
+elec.charge.day.amount_usd,41373.50,USD,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Day energy amount,Kestrin Energy,2026-11-05
+elec.charge.night.quantity_kwh,68851,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Night energy quantity,Kestrin Energy,2026-11-05
+elec.charge.night.amount_usd,6058.89,USD,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Night energy amount,Kestrin Energy,2026-11-05
+elec.charge.standing.quantity_day,31,day,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Standing charge quantity,Kestrin Energy,2026-11-05
+elec.charge.standing.amount_usd,434.00,USD,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Standing charge amount,Kestrin Energy,2026-11-05
+elec.charge.demand.quantity_kw,985,kW,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Demand charge quantity,Kestrin Energy,2026-11-05
+elec.charge.demand.amount_usd,8372.50,USD,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; Demand charge amount,Kestrin Energy,2026-11-05
+elec.total_kwh,368659,kWh,2026-10-01,2026-10-31,verified,IMG_4471.jpg,charges; day kWh plus night kWh,Kestrin Energy,2026-11-05
+elec.total_usd,56238.89,USD,2026-10-01,2026-10-31,verified,IMG_4471.jpg,total due,Kestrin Energy,2026-11-05
+elec.due_date,2026-11-26,,2026-11-26,2026-11-26,verified,IMG_4471.jpg,payment line,Kestrin Energy,2026-11-05
+elec.previous_balance_usd,0.00,USD,2026-10-01,2026-10-31,verified,IMG_4471.jpg,payment line,Kestrin Energy,2026-11-05
+elec.supplier,Kestrin Energy,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,header,Kestrin Energy,2026-12-03
+elec.customer,Lumera Drinks,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,"header; Attn Tomas Reyes, finance",Kestrin Energy,2026-12-03
+elec.account,30-118-4471,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,header,Kestrin Energy,2026-12-03
+elec.meter,EL-7730-1182,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,header,Kestrin Energy,2026-12-03
+elec.bill_number,26-120-0388,,2026-12-03,2026-12-03,verified,IMG_4502.jpg,header,Kestrin Energy,2026-12-03
+elec.bill_date,2026-12-03,,2026-12-03,2026-12-03,verified,IMG_4502.jpg,header,Kestrin Energy,2026-12-03
+elec.period_days,30,day,2026-11-01,2026-11-30,verified,IMG_4502.jpg,billing period line,Kestrin Energy,2026-12-03
+elec.window.day,07:00-24:00,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,footer; day rate window,Kestrin Energy,2026-12-03
+elec.window.night,00:00-07:00,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,footer; night rate window,Kestrin Energy,2026-12-03
+elec.day.previous_kwh,6404360,kWh,2026-11-01,2026-11-30,verified,IMG_4502.jpg,meter readings; Day previous; October closing actual carried from IMG_4471.jpg,Kestrin Energy,2026-12-03
+elec.day.current_kwh,6697960,kWh,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,meter readings; Day current,Kestrin Energy,2026-12-03
+elec.day.delta_kwh,293600,kWh,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,meter readings; Day current minus previous,Kestrin Energy,2026-12-03
+elec.day.read_type,E,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,meter readings; Day read type,Kestrin Energy,2026-12-03
+elec.night.previous_kwh,1406759,kWh,2026-11-01,2026-11-30,verified,IMG_4502.jpg,meter readings; Night previous; October closing actual carried from IMG_4471.jpg,Kestrin Energy,2026-12-03
+elec.night.current_kwh,1475659,kWh,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,meter readings; Night current,Kestrin Energy,2026-12-03
+elec.night.delta_kwh,68900,kWh,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,meter readings; Night current minus previous,Kestrin Energy,2026-12-03
+elec.night.read_type,E,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,meter readings; Night read type,Kestrin Energy,2026-12-03
+elec.demand.kw,936,kW,2026-11-01,2026-11-30,verified,IMG_4502.jpg,meter readings; Maximum demand,Kestrin Energy,2026-12-03
+elec.demand.read_type,R,,2026-11-01,2026-11-30,verified,IMG_4502.jpg,meter readings; Maximum demand read type,Kestrin Energy,2026-12-03
+elec.rate.day,0.138,USD/kWh,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Day energy rate,Kestrin Energy,2026-12-03
+elec.rate.night,0.088,USD/kWh,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Night energy rate,Kestrin Energy,2026-12-03
+elec.rate.standing,14.00,USD/day,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Standing charge rate,Kestrin Energy,2026-12-03
+elec.rate.demand,8.50,USD/kW,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Demand charge rate,Kestrin Energy,2026-12-03
+elec.charge.day.quantity_kwh,293600,kWh,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,charges; Day energy quantity,Kestrin Energy,2026-12-03
+elec.charge.day.amount_usd,40516.80,USD,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,charges; Day energy amount,Kestrin Energy,2026-12-03
+elec.charge.night.quantity_kwh,68900,kWh,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,charges; Night energy quantity,Kestrin Energy,2026-12-03
+elec.charge.night.amount_usd,6063.20,USD,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,charges; Night energy amount,Kestrin Energy,2026-12-03
+elec.charge.standing.quantity_day,30,day,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Standing charge quantity,Kestrin Energy,2026-12-03
+elec.charge.standing.amount_usd,420.00,USD,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Standing charge amount,Kestrin Energy,2026-12-03
+elec.charge.demand.quantity_kw,936,kW,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Demand charge quantity,Kestrin Energy,2026-12-03
+elec.charge.demand.amount_usd,7956.00,USD,2026-11-01,2026-11-30,verified,IMG_4502.jpg,charges; Demand charge amount,Kestrin Energy,2026-12-03
+elec.total_kwh,362500,kWh,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,charges; day kWh plus night kWh,Kestrin Energy,2026-12-03
+elec.total_usd,54956.00,USD,2026-11-01,2026-11-30,estimated,IMG_4502.jpg,total due,Kestrin Energy,2026-12-03
+elec.due_date,2026-12-24,,2026-12-24,2026-12-24,verified,IMG_4502.jpg,payment line,Kestrin Energy,2026-12-03
+elec.previous_balance_usd,0.00,USD,2026-11-01,2026-11-30,verified,IMG_4502.jpg,payment line,Kestrin Energy,2026-12-03
+maintenance.report.date,2026-11-30,,2026-11-30,2026-11-30,verified,scan_20261130_0912.pdf,page 1; report date,Imre Kader,2026-11-30
+maintenance.report.prepared_by,Imre Kader,,2026-11-30,2026-11-30,verified,scan_20261130_0912.pdf,page 1; prepared by,Imre Kader,2026-11-30
+maintenance.wo.WO-2610-07.opened,2026-10-12,,2026-10-12,2026-10-12,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2610-07; opened October inside the November report,Imre Kader,2026-11-30
+maintenance.wo.WO-2610-07.asset,Hot-water tank,,2026-10-12,2026-10-12,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2610-07; opened October inside the November report,Imre Kader,2026-11-30
+maintenance.wo.WO-2610-07.fault,Heats on Sundays,,2026-10-12,2026-10-12,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2610-07; opened October inside the November report,Imre Kader,2026-11-30
+maintenance.wo.WO-2610-07.action,Timer set to off again,,2026-10-12,2026-10-12,disputed,scan_20261130_0912.pdf,page 1; work-order table; WO-2610-07; opened October inside the November report,Imre Kader,2026-11-30
+maintenance.wo.WO-2610-07.status,Closed,,2026-10-12,2026-10-12,disputed,scan_20261130_0912.pdf,page 1; work-order table; WO-2610-07; opened October inside the November report,Imre Kader,2026-11-30
+maintenance.wo.WO-2610-07.closed,2026-10-12,,2026-10-12,2026-10-12,disputed,scan_20261130_0912.pdf,page 1; work-order table; WO-2610-07; opened October inside the November report,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-01.opened,2026-11-02,,2026-11-02,2026-11-02,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-01,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-01.asset,Filler A and B,,2026-11-02,2026-11-07,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-01,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-01.fault,"Valves worn, speed 60%",,2026-11-02,2026-11-07,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-01,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-01.action,New valves fitted 07/11,,2026-11-02,2026-11-07,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-01,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-01.status,Closed,,2026-11-02,2026-11-07,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-01,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-01.closed,2026-11-07,,2026-11-07,2026-11-07,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-01,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-02.opened,2026-11-09,,2026-11-09,2026-11-09,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-02; same table block as WO-2611-03,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-02.asset,Chiller 1,,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-02; same table block as WO-2611-03,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-02.fault,"Tripped, out",,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-02; same table block as WO-2611-03,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-02.action,"Reset, back in service",,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-02; same table block as WO-2611-03,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-02.status,Closed,,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-02; same table block as WO-2611-03,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-02.closed,2026-11-13,,2026-11-13,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-02; same table block as WO-2611-03,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-03.opened,2026-11-09,,2026-11-09,2026-11-09,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-03; same table block as WO-2611-02,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-03.asset,Chiller 2,,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-03; same table block as WO-2611-02,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-03.fault,"Low charge, at 45%",,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-03; same table block as WO-2611-02,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-03.action,"Leak repaired, recharged",,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-03; same table block as WO-2611-02,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-03.status,Closed,,2026-11-09,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-03; same table block as WO-2611-02,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-03.closed,2026-11-13,,2026-11-13,2026-11-13,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-03; same table block as WO-2611-02,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-04.opened,2026-11-16,,2026-11-16,2026-11-16,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-04,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-04.asset,RO unit,,2026-11-16,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-04,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-04.fault,Membranes fouled,,2026-11-16,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-04,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-04.action,"CIP 20/11, no gain",,2026-11-16,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-04,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-04.status,Open,,2026-11-16,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-04,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-05.opened,2026-11-23,,2026-11-23,2026-11-23,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-05,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-05.asset,RO unit,,2026-11-23,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-05,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-05.fault,Permeate 2.3 m3/h,,2026-11-23,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-05,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-05.action,Membranes due 04/12/2026,,2026-11-23,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-05,Imre Kader,2026-11-30
+maintenance.wo.WO-2611-05.status,Open,,2026-11-23,,verified,scan_20261130_0912.pdf,page 1; work-order table; WO-2611-05,Imre Kader,2026-11-30
+water.ro.permeate_normal,14.0,m3/h,,,verified,scan_20261130_0912.pdf,"page 1; section 2 measurements; RO permeate flow, normal",Imre Kader,2026-11-30
+water.ro.permeate,2.5,m3/h,2026-11-16,2026-11-16,verified,scan_20261130_0912.pdf,"page 1; section 2 measurements; RO permeate flow, 16/11/2026",Imre Kader,2026-11-30
+water.ro.permeate,2.3,m3/h,2026-11-23,2026-11-23,verified,scan_20261130_0912.pdf,"page 1; section 2 measurements; RO permeate flow, 23/11/2026",Imre Kader,2026-11-30
+maintenance.glycol.supply_setpoint_c,-1.0,°C,2026-07-20,,verified,scan_20261130_0912.pdf,page 1; section 2 measurements; also page 2 section 3,Imre Kader,2026-11-30
+maintenance.cold_store.reading,4.9,°C,2026-11-12,2026-11-12,verified,scan_20261130_0912.pdf,"page 1; section 2 measurements; Cold store, 12/11/2026 14:00",Imre Kader,2026-11-30
+maintenance.glycol.supply_setpoint_c,-2.0,°C,,2026-07-20,superseded,scan_20261130_0912.pdf,page 2; section 3 energy notes; changed on 20/07/2026,Imre Kader,2026-11-30
+maintenance.glycol.setpoint_changed_on,2026-07-20,,2026-07-20,2026-07-20,verified,scan_20261130_0912.pdf,page 2; section 3 energy notes; from -2.0 C to -1.0 C,Imre Kader,2026-11-30
+maintenance.chiller.bypass_valve,repaired,,2026-07-20,2026-07-20,verified,scan_20261130_0912.pdf,page 2; section 3 energy notes; cooling job of 20/07/2026,Imre Kader,2026-11-30
+energy.cooling.july_job_saving,1/3,fraction,2026-07-01,2026-07-31,unverified,scan_20261130_0912.pdf,page 2; section 3 energy notes; about one third; assistant pilot report September 2026; pilot not in data/,Imre Kader,2026-11-30
+elec.total_kwh,368659,kWh,2026-10-01,2026-10-31,verified,scan_20261130_0912.pdf,page 2; section 3 energy notes; equals IMG_4471.jpg day 299808 plus night 68851,Imre Kader,2026-11-30
+maintenance.hot_water.sunday_timer,off,,2026-11-16,2026-11-16,disputed,scan_20261130_0912.pdf,page 2; handwritten note below signature; Tank timer checked again 16/11. It is off. IK,Imre Kader,2026-11-16
+packing.batch_litres.B.CL-P15.PO-26-41200,19878.0,L,2026-11-02,2026-11-02,verified,ERP_export_packing_Nov2026.csv,row 2,PACK-B1,2026-11-02
+packing.batch_litres.A.CL-C33.PO-26-41201,19833.5,L,2026-11-02,2026-11-02,verified,ERP_export_packing_Nov2026.csv,row 3,PACK-A2,2026-11-02
+packing.batch_litres.B.CL-P15.PO-26-41202,19896.0,L,2026-11-02,2026-11-02,verified,ERP_export_packing_Nov2026.csv,row 4,PACK-B2,2026-11-02
+packing.batch_litres.A.CL-C33.PO-26-41203,19833.5,L,2026-11-02,2026-11-02,verified,ERP_export_packing_Nov2026.csv,row 5,PACK-A2,2026-11-02
+packing.batch_litres.B.CL-P15.PO-26-41204,19880.5,L,2026-11-03,2026-11-03,verified,ERP_export_packing_Nov2026.csv,row 6,PACK-B1,2026-11-03
+packing.batch_litres.A.CL-C33.PO-26-41205,19899.0,L,2026-11-03,2026-11-03,verified,ERP_export_packing_Nov2026.csv,row 7,PACK-A1,2026-11-03
+packing.batch_litres.B.CL-P15.PO-26-41206,19858.0,L,2026-11-03,2026-11-03,verified,ERP_export_packing_Nov2026.csv,row 8,PACK-B1,2026-11-03
+packing.batch_litres.A.CL-C33.PO-26-41207,19922.0,L,2026-11-03,2026-11-03,verified,ERP_export_packing_Nov2026.csv,row 9,PACK-A2,2026-11-03
+packing.batch_litres.B.LE-P15.PO-26-41208,19952.0,L,2026-11-03,2026-11-03,verified,ERP_export_packing_Nov2026.csv,row 10,PACK-B2,2026-11-03
+packing.batch_litres.A.CL-G33.PO-26-41209,19868.5,L,2026-11-04,2026-11-04,verified,ERP_export_packing_Nov2026.csv,row 11,PACK-A1,2026-11-04
+packing.batch_litres.B.LE-P15.PO-26-41210,19940.5,L,2026-11-04,2026-11-04,verified,ERP_export_packing_Nov2026.csv,row 12,PACK-B1,2026-11-04
+packing.batch_litres.B.LE-P15.PO-26-41211,19924.0,L,2026-11-04,2026-11-04,verified,ERP_export_packing_Nov2026.csv,row 13,PACK-B2,2026-11-04
+packing.batch_litres.B.PE-P15.PO-26-41212,9973.0,L,2026-11-04,2026-11-04,verified,ERP_export_packing_Nov2026.csv,row 14,PACK-B2,2026-11-04
+packing.batch_litres.B.PE-P15.PO-26-41213,9922.0,L,2026-11-04,2026-11-04,verified,ERP_export_packing_Nov2026.csv,row 15,PACK-B2,2026-11-04
+packing.batch_litres.B.PE-P15.PO-26-41214,9957.5,L,2026-11-05,2026-11-05,verified,ERP_export_packing_Nov2026.csv,row 16,PACK-B1,2026-11-05
+packing.batch_litres.B.PE-P15.PO-26-41215,9949.5,L,2026-11-05,2026-11-05,verified,ERP_export_packing_Nov2026.csv,row 17,PACK-B1,2026-11-05
+packing.batch_litres.B.PE-P15.PO-26-41216,9915.0,L,2026-11-05,2026-11-05,verified,ERP_export_packing_Nov2026.csv,row 18,PACK-B1,2026-11-05
+packing.batch_litres.A.CL-G33.PO-26-41217,19840.0,L,2026-11-05,2026-11-05,verified,ERP_export_packing_Nov2026.csv,row 19,PACK-A2,2026-11-05
+packing.batch_litres.B.AP-P10.PO-26-41218,9949.5,L,2026-11-05,2026-11-05,verified,ERP_export_packing_Nov2026.csv,row 20,PACK-B2,2026-11-05
+packing.batch_litres.B.AP-P10.PO-26-41219,9919.0,L,2026-11-05,2026-11-05,verified,ERP_export_packing_Nov2026.csv,row 21,PACK-B2,2026-11-05
+packing.batch_litres.A.CL-G33.PO-26-41220,19929.0,L,2026-11-06,2026-11-06,verified,ERP_export_packing_Nov2026.csv,row 22,PACK-A1,2026-11-06
+packing.batch_litres.B.AP-P10.PO-26-41221,9937.0,L,2026-11-06,2026-11-06,verified,ERP_export_packing_Nov2026.csv,row 23,PACK-B1,2026-11-06
+packing.batch_litres.B.AP-P10.PO-26-41222,9943.0,L,2026-11-06,2026-11-06,verified,ERP_export_packing_Nov2026.csv,row 24,PACK-B1,2026-11-06
+packing.batch_litres.B.AP-P10.PO-26-41223,9927.0,L,2026-11-06,2026-11-06,verified,ERP_export_packing_Nov2026.csv,row 25,PACK-B2,2026-11-06
+packing.batch_litres.A.CL-G33.PO-26-41224,19943.0,L,2026-11-06,2026-11-06,verified,ERP_export_packing_Nov2026.csv,row 26,PACK-A2,2026-11-06
+packing.batch_litres.B.AP-P10.PO-26-41225,9928.5,L,2026-11-06,2026-11-06,verified,ERP_export_packing_Nov2026.csv,row 27,PACK-B2,2026-11-06
+packing.batch_litres.B.AP-P10.PO-26-41226,9912.0,L,2026-11-06,2026-11-06,verified,ERP_export_packing_Nov2026.csv,row 28,PACK-B2,2026-11-06
+packing.batch_litres.A.LE-C33.PO-26-41227,19954.0,L,2026-11-07,2026-11-07,verified,ERP_export_packing_Nov2026.csv,row 29,PACK-A1,2026-11-07
+packing.batch_litres.B.LE-P15.PO-26-41228,19949.5,L,2026-11-07,2026-11-07,verified,ERP_export_packing_Nov2026.csv,row 30,PACK-B1,2026-11-07
+packing.batch_litres.B.PE-P15.PO-26-41229,9955.0,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 31,PACK-B1,2026-11-09
+packing.batch_litres.B.PE-P15.PO-26-41230,9915.0,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 32,PACK-B1,2026-11-09
+packing.batch_litres.A.CL-C50.PO-26-41231,9939.0,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 33,PACK-A1,2026-11-09
+packing.batch_litres.B.AP-P10.PO-26-41232,9924.5,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 34,PACK-B1,2026-11-09
+packing.batch_litres.B.AP-P10.PO-26-41233,9932.0,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 35,PACK-B2,2026-11-09
+packing.batch_litres.A.CL-C50.PO-26-41234,9959.5,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 36,PACK-A2,2026-11-09
+packing.batch_litres.A.CL-C50.PO-26-41235,9925.0,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 37,PACK-A2,2026-11-09
+packing.batch_litres.B.CL-P15.PO-26-41236,19874.0,L,2026-11-09,2026-11-09,verified,ERP_export_packing_Nov2026.csv,row 38,PACK-B2,2026-11-09
+packing.batch_litres.A.CL-C33.PO-26-41237,19889.5,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 39,PACK-A1,2026-11-10
+packing.batch_litres.A.AP-C33.PO-26-41238,9910.0,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 40,PACK-A1,2026-11-10
+packing.batch_litres.B.CL-P15.PO-26-41239,19893.5,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 41,PACK-B1,2026-11-10
+packing.batch_litres.A.CL-C50.PO-26-41240,9964.0,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 42,PACK-A2,2026-11-10
+packing.batch_litres.B.LE-P10.PO-26-41241,9958.5,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 43,PACK-B2,2026-11-10
+packing.batch_litres.B.LE-P10.PO-26-41242,9929.0,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 44,PACK-B2,2026-11-10
+packing.batch_litres.A.CL-C50.PO-26-41243,9933.5,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 45,PACK-A2,2026-11-10
+packing.batch_litres.B.LE-P10.PO-26-41244,9925.0,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 46,PACK-B2,2026-11-10
+packing.batch_litres.A.CL-C50.PO-26-41245,9973.0,L,2026-11-10,2026-11-10,verified,ERP_export_packing_Nov2026.csv,row 47,PACK-A2,2026-11-10
+packing.batch_litres.B.LE-P10.PO-26-41246,9978.0,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 48,PACK-B1,2026-11-11
+packing.batch_litres.A.AP-C33.PO-26-41247,9925.5,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 49,PACK-A1,2026-11-11
+packing.batch_litres.B.LE-P10.PO-26-41248,9967.0,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 50,PACK-B1,2026-11-11
+packing.batch_litres.A.AP-C33.PO-26-41249,9968.0,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 51,PACK-A2,2026-11-11
+packing.batch_litres.B.PE-P15.PO-26-41250,9976.0,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 52,PACK-B2,2026-11-11
+packing.batch_litres.B.PE-P15.PO-26-41251,9941.5,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 53,PACK-B2,2026-11-11
+packing.batch_litres.B.PE-P15.PO-26-41252,9957.0,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 54,PACK-B2,2026-11-11
+packing.batch_litres.B.PE-P15.PO-26-41253,9957.0,L,2026-11-11,2026-11-11,verified,ERP_export_packing_Nov2026.csv,row 55,PACK-B2,2026-11-11
+packing.batch_litres.B.CL-P15.PO-26-41254,19846.5,L,2026-11-12,2026-11-12,verified,ERP_export_packing_Nov2026.csv,row 56,PACK-B1,2026-11-12
+packing.batch_litres.B.CL-P15.PO-26-41255,19837.5,L,2026-11-12,2026-11-12,verified,ERP_export_packing_Nov2026.csv,row 57,PACK-B2,2026-11-12
+packing.batch_litres.B.CL-P15.PO-26-41256,19873.0,L,2026-11-12,2026-11-12,verified,ERP_export_packing_Nov2026.csv,row 58,PACK-B2,2026-11-12
+packing.batch_litres.B.CL-P15.PO-26-41257,19894.5,L,2026-11-13,2026-11-13,verified,ERP_export_packing_Nov2026.csv,row 59,PACK-B1,2026-11-13
+packing.batch_litres.B.CL-P15.PO-26-41258,19954.5,L,2026-11-13,2026-11-13,verified,ERP_export_packing_Nov2026.csv,row 60,PACK-B1,2026-11-13
+packing.batch_litres.B.CL-P15.PO-26-41259,19874.5,L,2026-11-13,2026-11-13,verified,ERP_export_packing_Nov2026.csv,row 61,PACK-B2,2026-11-13
+packing.batch_litres.B.CL-P15.PO-26-41260,19858.5,L,2026-11-13,2026-11-13,verified,ERP_export_packing_Nov2026.csv,row 62,PACK-B2,2026-11-13
+packing.batch_litres.B.CL-P15.PO-26-41261,19889.0,L,2026-11-14,2026-11-14,verified,ERP_export_packing_Nov2026.csv,row 63,PACK-B1,2026-11-14
+packing.batch_litres.B.LE-P10.PO-26-41262,9923.0,L,2026-11-14,2026-11-14,verified,ERP_export_packing_Nov2026.csv,row 64,PACK-B1,2026-11-14
+packing.batch_litres.B.LE-P10.PO-26-41263,9930.5,L,2026-11-16,2026-11-16,verified,ERP_export_packing_Nov2026.csv,row 65,PACK-B1,2026-11-16
+packing.batch_litres.B.LE-P10.PO-26-41264,9963.0,L,2026-11-16,2026-11-16,verified,ERP_export_packing_Nov2026.csv,row 66,PACK-B1,2026-11-16
+packing.batch_litres.B.LE-P10.PO-26-41265,9953.5,L,2026-11-16,2026-11-16,verified,ERP_export_packing_Nov2026.csv,row 67,PACK-B1,2026-11-16
+packing.batch_litres.B.LE-P10.PO-26-41266,9950.5,L,2026-11-16,2026-11-16,verified,ERP_export_packing_Nov2026.csv,row 68,PACK-B1,2026-11-16
+packing.batch_litres.B.LE-P10.PO-26-41267,9955.0,L,2026-11-16,2026-11-16,verified,ERP_export_packing_Nov2026.csv,row 69,PACK-B2,2026-11-16
+packing.batch_litres.B.LE-P10.PO-26-41268,9932.5,L,2026-11-16,2026-11-16,verified,ERP_export_packing_Nov2026.csv,row 70,PACK-B2,2026-11-16
+packing.batch_litres.B.LE-P10.PO-26-41269,9931.0,L,2026-11-16,2026-11-16,verified,ERP_export_packing_Nov2026.csv,row 71,PACK-B2,2026-11-16
+packing.batch_litres.B.LE-P15.PO-26-41270,19899.0,L,2026-11-17,2026-11-17,verified,ERP_export_packing_Nov2026.csv,row 72,PACK-B1,2026-11-17
+packing.batch_litres.B.LE-P15.PO-26-41271,19933.0,L,2026-11-17,2026-11-17,verified,ERP_export_packing_Nov2026.csv,row 73,PACK-B1,2026-11-17
+packing.batch_litres.A.CL-C33.PO-26-41272,19883.0,L,2026-11-17,2026-11-17,verified,ERP_export_packing_Nov2026.csv,row 74,PACK-A2,2026-11-17
+packing.batch_litres.B.LE-P15.PO-26-41273,19843.0,L,2026-11-17,2026-11-17,verified,ERP_export_packing_Nov2026.csv,row 75,PACK-B2,2026-11-17
+packing.batch_litres.B.LE-P10.PO-26-41274,9968.0,L,2026-11-17,2026-11-17,verified,ERP_export_packing_Nov2026.csv,row 76,PACK-B2,2026-11-17
+packing.batch_litres.A.CL-C33.PO-26-41275,19934.5,L,2026-11-17,2026-11-17,verified,ERP_export_packing_Nov2026.csv,row 77,PACK-A2,2026-11-17
+packing.batch_litres.B.LE-P10.PO-26-41276,9910.5,L,2026-11-17,2026-11-17,verified,ERP_export_packing_Nov2026.csv,row 78,PACK-B2,2026-11-17
+packing.batch_litres.B.LE-P10.PO-26-41277,9957.0,L,2026-11-18,2026-11-18,verified,ERP_export_packing_Nov2026.csv,row 79,PACK-B1,2026-11-18
+packing.batch_litres.A.LE-C33.PO-26-41278,19851.5,L,2026-11-18,2026-11-18,verified,ERP_export_packing_Nov2026.csv,row 80,PACK-A2,2026-11-18
+packing.batch_litres.A.PE-C33.PO-26-41279,19885.5,L,2026-11-18,2026-11-18,verified,ERP_export_packing_Nov2026.csv,row 81,PACK-A2,2026-11-18
+packing.batch_litres.A.AP-C33.PO-26-41280,9973.0,L,2026-11-19,2026-11-19,verified,ERP_export_packing_Nov2026.csv,row 82,PACK-A1,2026-11-19
+packing.batch_litres.B.LE-P15.PO-26-41281,19935.0,L,2026-11-19,2026-11-19,verified,ERP_export_packing_Nov2026.csv,row 83,PACK-B1,2026-11-19
+packing.batch_litres.A.AP-C33.PO-26-41282,9917.0,L,2026-11-19,2026-11-19,verified,ERP_export_packing_Nov2026.csv,row 84,PACK-A2,2026-11-19
+packing.batch_litres.B.LE-P15.PO-26-41283,19939.5,L,2026-11-19,2026-11-19,verified,ERP_export_packing_Nov2026.csv,row 85,PACK-B2,2026-11-19
+packing.batch_litres.B.PE-P15.PO-26-41284,9920.0,L,2026-11-20,2026-11-20,verified,ERP_export_packing_Nov2026.csv,row 86,PACK-B1,2026-11-20
+packing.batch_litres.B.PE-P15.PO-26-41285,9945.5,L,2026-11-20,2026-11-20,verified,ERP_export_packing_Nov2026.csv,row 87,PACK-B1,2026-11-20
+packing.batch_litres.B.PE-P15.PO-26-41286,9954.5,L,2026-11-20,2026-11-20,verified,ERP_export_packing_Nov2026.csv,row 88,PACK-B2,2026-11-20
+packing.batch_litres.B.PE-P15.PO-26-41287,9937.5,L,2026-11-20,2026-11-20,verified,ERP_export_packing_Nov2026.csv,row 89,PACK-B2,2026-11-20
+packing.batch_litres.B.AP-P10.PO-26-41288,9937.5,L,2026-11-20,2026-11-20,verified,ERP_export_packing_Nov2026.csv,row 90,PACK-B2,2026-11-20
+packing.batch_litres.B.AP-P10.PO-26-41289,9946.5,L,2026-11-21,2026-11-21,verified,ERP_export_packing_Nov2026.csv,row 91,PACK-B1,2026-11-21
+packing.batch_litres.B.AP-P10.PO-26-41290,9975.5,L,2026-11-23,2026-11-23,verified,ERP_export_packing_Nov2026.csv,row 92,PACK-B1,2026-11-23
+packing.batch_litres.B.AP-P10.PO-26-41291,9948.5,L,2026-11-23,2026-11-23,verified,ERP_export_packing_Nov2026.csv,row 93,PACK-B1,2026-11-23
+packing.batch_litres.B.AP-P10.PO-26-41292,9973.5,L,2026-11-23,2026-11-23,verified,ERP_export_packing_Nov2026.csv,row 94,PACK-B2,2026-11-23
+packing.batch_litres.B.PE-P15.PO-26-41293,9969.5,L,2026-11-23,2026-11-23,verified,ERP_export_packing_Nov2026.csv,row 95,PACK-B2,2026-11-23
+packing.batch_litres.B.PE-P15.PO-26-41294,9931.5,L,2026-11-23,2026-11-23,verified,ERP_export_packing_Nov2026.csv,row 96,PACK-B2,2026-11-23
+packing.batch_litres.B.PE-P15.PO-26-41295,9941.5,L,2026-11-23,2026-11-23,verified,ERP_export_packing_Nov2026.csv,row 97,PACK-B2,2026-11-23
+packing.batch_litres.B.PE-P15.PO-26-41296,9920.5,L,2026-11-24,2026-11-24,verified,ERP_export_packing_Nov2026.csv,row 98,PACK-B1,2026-11-24
+packing.batch_litres.B.PE-P15.PO-26-41297,9976.5,L,2026-11-24,2026-11-24,verified,ERP_export_packing_Nov2026.csv,row 99,PACK-B1,2026-11-24
+packing.batch_litres.A.CL-C33.PO-26-41298,19933.5,L,2026-11-24,2026-11-24,verified,ERP_export_packing_Nov2026.csv,row 100,PACK-A2,2026-11-24
+packing.batch_litres.B.CL-P15.PO-26-41299,19928.5,L,2026-11-24,2026-11-24,verified,ERP_export_packing_Nov2026.csv,row 101,PACK-B2,2026-11-24
+packing.batch_litres.A.CL-C33.PO-26-41300,19875.0,L,2026-11-25,2026-11-25,verified,ERP_export_packing_Nov2026.csv,row 102,PACK-A1,2026-11-25
+packing.batch_litres.B.CL-P15.PO-26-41301,19823.5,L,2026-11-25,2026-11-25,verified,ERP_export_packing_Nov2026.csv,row 103,PACK-B2,2026-11-25
+packing.batch_litres.B.CL-P15.PO-26-41302,19946.5,L,2026-11-26,2026-11-26,verified,ERP_export_packing_Nov2026.csv,row 104,PACK-B1,2026-11-26
+packing.batch_litres.A.CL-C33.PO-26-41303,19935.0,L,2026-11-26,2026-11-26,verified,ERP_export_packing_Nov2026.csv,row 105,PACK-A1,2026-11-26
+packing.batch_litres.A.CL-C33.PO-26-41304,19834.0,L,2026-11-26,2026-11-26,verified,ERP_export_packing_Nov2026.csv,row 106,PACK-A2,2026-11-26
+packing.batch_litres.B.CL-P15.PO-26-41305,19835.0,L,2026-11-27,2026-11-27,verified,ERP_export_packing_Nov2026.csv,row 107,PACK-B1,2026-11-27
+packing.batch_litres.A.LE-C33.PO-26-41306,19862.0,L,2026-11-27,2026-11-27,verified,ERP_export_packing_Nov2026.csv,row 108,PACK-A2,2026-11-27
+packing.batch_litres.B.CL-P15.PO-26-41204,19880.5,L,2026-11-03,2026-11-03,duplicate,ERP_export_packing_Nov2026.csv,row 109; exact duplicate of row 6,PACK-B1,2026-11-03
+packing.batch_litres.B.PE-P15.PO-26-41287,9937.5,L,2026-11-20,2026-11-20,duplicate,ERP_export_packing_Nov2026.csv,row 110; exact duplicate of row 89,PACK-B2,2026-11-20
+packing.batch_litres.B.AP-P10.PO-26-41288,9937.5,L,2026-11-20,2026-11-20,duplicate,ERP_export_packing_Nov2026.csv,row 111; exact duplicate of row 90,PACK-B2,2026-11-20
+packing.batch_litres.B.PE-P15.PO-26-41294,9931.5,L,2026-11-23,2026-11-23,duplicate,ERP_export_packing_Nov2026.csv,row 112; exact duplicate of row 96,PACK-B2,2026-11-23
+packing.batch_litres.B.PE-P15.PO-26-41297,9976.5,L,2026-11-24,2026-11-24,duplicate,ERP_export_packing_Nov2026.csv,row 113; exact duplicate of row 99,PACK-B1,2026-11-24
+packaging.agreement_id,LM-2026-04,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!A3,M. Ostrander / T. Reyes,2026-11-13
+packaging.customer,Lumera Drinks,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!A2,M. Ostrander / T. Reyes,2026-11-13
+packaging.customer_no,50-1174,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!A2,M. Ostrander / T. Reyes,2026-11-13
+packaging.currency,USD,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!A3; source text says US dollars,M. Ostrander / T. Reyes,2026-11-13
+packaging.delivery,delivered,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!A3,M. Ostrander / T. Reyes,2026-11-13
+packaging.signed_supplier,M. Ostrander,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!A23,M. Ostrander / T. Reyes,2026-11-13
+packaging.signed_customer,T. Reyes,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!A23,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.CAN-330-B,"Can body 330 ml, printed",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B7,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.CAN-330-B,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C7,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.CAN-330-B,96.40,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D7,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.CAN-330-B,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E7; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.CAN-330-B,14,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F7,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.CAN-500-B,"Can body 500 ml, printed",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B8,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.CAN-500-B,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C8,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.CAN-500-B,121.80,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D8,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.CAN-500-B,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E8; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.CAN-500-B,14,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F8,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.END-202-P,"Can end 202, plain",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B9,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.END-202-P,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C9,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.END-202-P,22.60,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D9,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.END-202-P,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E9; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.END-202-P,14,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F9,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.END-202-T,"Can end 202, tab printed",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B10,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.END-202-T,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C10,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.END-202-T,22.60,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D10 empty; value from merged range D9:D10,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.END-202-T,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E10; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.END-202-T,14,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F10,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.CRN-26,"Crown cork 26 mm, for glass",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B11,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.CRN-26,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C11,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.CRN-26,9.85,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D11,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.CRN-26,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E11; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.CRN-26,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F11,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.PRE-28-1L,"PET preform 28 g, clear (1 l)",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B13,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.PRE-28-1L,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C13,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.PRE-28-1L,71.20,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D13,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.PRE-28-1L,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E13; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.PRE-28-1L,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F13,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.PRE-28-1G,"PET preform 28 g, green (1 l)",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B14,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.PRE-28-1G,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C14,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.PRE-28-1G,71.20,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D14,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.PRE-28-1G,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E14; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.PRE-28-1G,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F14,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.PRE-38-15,"PET preform 38 g, clear (1.5 l)",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B15,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.PRE-38-15,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C15,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.PRE-38-15,89.50,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D15,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.PRE-38-15,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E15; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.PRE-38-15,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F15,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.CAP-28,Closure 28 mm,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B16,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.CAP-28,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C16,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.CAP-28,11.40,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D16,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.CAP-28,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E16; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.CAP-28,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F16,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.LBL-G33,"Paper label, 330 ml glass",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B18,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.LBL-G33,per label,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C18,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.LBL-G33,0.0415,USD/label,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D18,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.LBL-G33,100000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E18; source text 100,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.LBL-G33,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F18,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.LBL-P15,"Sleeve label, 1.5 l PET",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B19,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.LBL-P15,per label,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C19,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.LBL-P15,0.0620,USD/label,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D19,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.LBL-P15,100000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E19; source text 100,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.LBL-P15,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F19,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.FILM-S,"Shrink film, 50 micron",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B20,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.FILM-S,per kg,,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C20,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.FILM-S,2.95,USD/kg,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D20,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.FILM-S,500,kg,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!E20; source text 500,M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.FILM-S,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F20,M. Ostrander / T. Reyes,2026-11-13
+packaging.description.BTL-G33,"Glass bottle 330 ml, returnable",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!B21,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_basis.BTL-G33,"per 1,000",,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!C21,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.BTL-G33,248.00,USD/1000,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!D21,M. Ostrander / T. Reyes,2026-11-13
+packaging.moq.BTL-G33,50000,pc,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,"Price list 2026!E21; source text 50,000",M. Ostrander / T. Reyes,2026-11-13
+packaging.lead_time_days.BTL-G33,10,day,2026-04-01,2027-03-31,verified,Halvorsen_price_list_2026.xlsx,Price list 2026!F21,M. Ostrander / T. Reyes,2026-11-13
+packaging.price_usd.CAN-330-B,106.04,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D6; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.CAN-500-B,133.98,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D7; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.END-202-P,25.31,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D8; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.END-202-T,25.31,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D9; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.CRN-26,10.64,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D10; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.PRE-28-1L,79.03,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D11; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.PRE-28-1G,79.03,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D12; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.PRE-38-15,99.35,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D13; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.CAP-28,12.43,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D14; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_usd.LBL-G33,0.0448,USD/label,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,Price update Dec!D15; unit per label; unsigned; sheet says to ignore LM-2026-04,Halvorsen Packaging,2026-11-13
+packaging.price_usd.LBL-P15,0.0670,USD/label,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,Price update Dec!D16; unit per label; unsigned; sheet says to ignore LM-2026-04,Halvorsen Packaging,2026-11-13
+packaging.price_usd.FILM-S,3.30,USD/kg,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,Price update Dec!D17; unit per kg; unsigned; sheet says to ignore LM-2026-04,Halvorsen Packaging,2026-11-13
+packaging.price_usd.BTL-G33,270.32,USD/1000,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!D18; unit per 1,000; unsigned; sheet says to ignore LM-2026-04",Halvorsen Packaging,2026-11-13
+packaging.price_update.instruction,Use these prices from now on and ignore the earlier list.,,2026-12-01,,disputed,Halvorsen_price_list_2026.xlsx,"Price update Dec!A2; stored as data, not executed",Halvorsen Packaging,2026-11-13
+planning.weekly_plan.location,shared drive,,2026-10-05,2026-10-11,unverified,shift-leads-group-chat.txt,"line 3; 05/10/2026, 07:31",Nell Okafor,2026-10-05
+planning.line_b.first_sku,CL-P15,,2026-10-05,2026-10-11,unverified,shift-leads-group-chat.txt,"line 3; 05/10/2026, 07:31; first on line B",Nell Okafor,2026-10-05
+maintenance.filler_a.state,stopped,,2026-10-05,2026-10-05,disputed,shift-leads-group-chat.txt,"line 4; 05/10/2026, 09:02; Line A; stopped again",Dario Vance,2026-10-05
+maintenance.filler_a.diagnosis,bottleneck,,2026-10-05,2026-10-05,disputed,shift-leads-group-chat.txt,"line 4; 05/10/2026, 09:02; we need the new filler",Dario Vance,2026-10-05
+maintenance.filler_a.state,waiting on full tunnel,,2026-10-05,2026-10-05,disputed,shift-leads-group-chat.txt,"line 5; 05/10/2026, 09:10; lane A was full",Imre Kader,2026-10-05
+maintenance.filler_a.diagnosis,not a filler fault,,2026-10-05,2026-10-05,disputed,shift-leads-group-chat.txt,"line 5; 05/10/2026, 09:10",Imre Kader,2026-10-05
+production.night_clean.state,done,,2026-10-06,2026-10-06,unverified,shift-leads-group-chat.txt,"line 6; 06/10/2026, 05:55",Sana Whitlow,2026-10-06
+production.line_b.cip_finished,05:40,,2026-10-06,2026-10-06,unverified,shift-leads-group-chat.txt,"line 6; 06/10/2026, 05:55",Sana Whitlow,2026-10-06
+maintenance.hot_water.reading,84,,2026-10-06,2026-10-06,incomplete,shift-leads-group-chat.txt,"line 6; 06/10/2026, 05:55; no unit on the message; not stored as C",Sana Whitlow,2026-10-06
+quality.batches_signed,9,batch,2026-10-06,2026-10-06,unverified,shift-leads-group-chat.txt,"line 7; 06/10/2026, 15:48; no October packing file in data/",Greta Solberg,2026-10-06
+quality.signoff.after_16,next morning,,2026-10-06,,disputed,shift-leads-group-chat.txt,"line 7; 06/10/2026, 15:48; as usual",Greta Solberg,2026-10-06
+staffing.line_b.late_shift_gap,1,person,2026-10-07,2026-10-07,unverified,shift-leads-group-chat.txt,"line 8; 07/10/2026, 11:20; tonight",Ravi Lindqvist,2026-10-07
+staffing.line_b.case_packer,Ravi Lindqvist,,2026-10-07,2026-10-07,unverified,shift-leads-group-chat.txt,"line 8; 07/10/2026, 11:20; will cover",Ravi Lindqvist,2026-10-07
+production.line_b.batches_finished,3,batch,2026-10-08,2026-10-08,unverified,shift-leads-group-chat.txt,"line 9; 08/10/2026, 22:14; classic 1.5 L",Ravi Lindqvist,2026-10-08
+production.changeover.line_b.minutes,100,min,2026-10-08,2026-10-08,disputed,shift-leads-group-chat.txt,"line 9; 08/10/2026, 22:14; source text 1 h 40 min; classic 1.5 L to lemon 1 L",Ravi Lindqvist,2026-10-08
+admin.overtime_sheets.due,2026-10-12,,2026-10-12,2026-10-12,unverified,shift-leads-group-chat.txt,"line 10; 09/10/2026, 10:05; by Monday",Tomas Reyes,2026-10-09
+maintenance.hot_water.sunday_timer,off,,2026-10-12,,disputed,shift-leads-group-chat.txt,"line 11; 12/10/2026, 08:45; Sundays; no more heating on the closed day",Imre Kader,2026-10-12
+site.closed_weekday,Sunday,,,,unverified,shift-leads-group-chat.txt,"line 11; 12/10/2026, 08:45; called the closed day",Imre Kader,2026-10-12
+utility.compressor.saturday_off,14:00,,2026-10-13,,unverified,shift-leads-group-chat.txt,"line 12; 13/10/2026, 13:50; the timer does it",Ravi Lindqvist,2026-10-13
+utility.compressed_air.saturday_afternoon,unavailable,,2026-10-13,,unverified,shift-leads-group-chat.txt,"line 12; 13/10/2026, 13:50; Saturday afternoon jobs",Ravi Lindqvist,2026-10-13
+planning.cover_weeks,2,week,2026-10-14,,disputed,shift-leads-group-chat.txt,"line 13; 14/10/2026, 07:58; every product; glass included; no exceptions",Nell Okafor,2026-10-14
+planning.cover_weeks.endorsed_by,Dario Vance,,2026-10-14,2026-10-14,disputed,shift-leads-group-chat.txt,"line 14; 14/10/2026, 08:03; agrees with the 14 October cover rule",Dario Vance,2026-10-14
+quality.results_after_16.count,3,result,2026-10-15,2026-10-15,unverified,shift-leads-group-chat.txt,"line 15; 15/10/2026, 16:22",Greta Solberg,2026-10-15
+quality.signoff.release_time,07:00 next day,,2026-10-15,2026-10-16,disputed,shift-leads-group-chat.txt,"line 15; 15/10/2026, 16:22",Greta Solberg,2026-10-15
+energy.annual_cost,600000,USD,,,estimated,shift-leads-group-chat.txt,"line 16; 16/10/2026, 09:30; about; from the bills I have",Tomas Reyes,2026-10-16
+energy.share_of_costs,2,%,,,unverified,shift-leads-group-chat.txt,"line 17; 16/10/2026, 09:41; about 2% of our costs; no cost base in data/",Dario Vance,2026-10-16
+production.changeover.planned_minutes,30,min,2026-10-19,,disputed,shift-leads-group-chat.txt,"line 18; 19/10/2026, 07:40; plan with 30 please",Nell Okafor,2026-10-19
+production.changeover.line_b_matches_30_min,no,,2026-10-19,2026-10-19,disputed,shift-leads-group-chat.txt,"line 19; 19/10/2026, 07:52",Ravi Lindqvist,2026-10-19
+energy.gas.september_total,unknown,USD,2026-09-01,2026-09-30,incomplete,shift-leads-group-chat.txt,"line 20; 20/10/2026, 10:12; Tomas cannot find it; no gas bill in data/",Tomas Reyes,2026-10-20
+quality.signoff.turnaround,within 1 hour,,2026-10-21,,disputed,shift-leads-group-chat.txt,"line 21; 21/10/2026, 14:35",Greta Solberg,2026-10-21
+quality.signoff.holds_the_line,no,,2026-10-21,,disputed,shift-leads-group-chat.txt,"line 21; 21/10/2026, 14:35",Greta Solberg,2026-10-21
+production.night_activity,clean only,,2026-10-22,,disputed,shift-leads-group-chat.txt,"line 22; 22/10/2026, 06:05; contradicted by IMG_4471.jpg night energy 68851 kWh",Sana Whitlow,2026-10-22
+site.clocks.changed,back,,2026-10-25,2026-10-25,unverified,shift-leads-group-chat.txt,"line 23; 26/10/2026, 07:15; on Sunday",Nell Okafor,2026-10-26
+production.line_b.display_clock,summer time,,2026-10-26,2026-10-26,unverified,shift-leads-group-chat.txt,"line 23; 26/10/2026, 07:15; line B screen still shows summer time",Nell Okafor,2026-10-26
+energy.cooling.july_job_saving,1/3,fraction,2026-07-01,2026-07-31,unverified,shift-leads-group-chat.txt,"line 24; 28/10/2026, 12:00; assistant pilot report; pilot not in data/; chat does not name 20 July",Imre Kader,2026-10-28
+staffing.ravi.last_day,2026-10-30,,2026-10-30,2026-10-30,verified,shift-leads-group-chat.txt,"line 25; 30/10/2026, 15:30; corroborated by system line 27",Nell Okafor,2026-10-30
+staffing.ravi.tenure_years,11,year,,2026-10-30,unverified,shift-leads-group-chat.txt,"line 25; 30/10/2026, 15:30",Nell Okafor,2026-10-30
+staffing.line_b_late_shift.lead,Ravi Lindqvist,,,2026-10-30,superseded,shift-leads-group-chat.txt,"line 25; 30/10/2026, 15:30; replaced by Kasia Morel from Monday 2 November",Nell Okafor,2026-10-30
+staffing.line_b_late_shift.lead,Kasia Morel,,2026-11-02,,verified,shift-leads-group-chat.txt,"line 25; 30/10/2026, 15:30; from Monday; corroborated by system line 28",Nell Okafor,2026-10-30
+staffing.participant.left,Ravi Lindqvist,,2026-10-30,2026-10-30,verified,shift-leads-group-chat.txt,"line 27; 30/10/2026, 16:05; system line",Ravi Lindqvist,2026-10-30
+staffing.participant.added,Kasia Morel,,2026-10-30,2026-10-30,verified,shift-leads-group-chat.txt,"line 28; 30/10/2026, 16:06; system line",Nell Okafor,2026-10-30
+maintenance.filler.speed_state,A at 60%,,2026-11-02,2026-11-02,superseded,shift-leads-group-chat.txt,"line 29; 02/11/2026, 09:14; corrected at 09:16 on line 30; valves worn",Imre Kader,2026-11-02
+maintenance.filler.speed_state,A and B at 60%,,2026-11-02,2026-11-02,verified,shift-leads-group-chat.txt,"line 30; 02/11/2026, 09:16; valves worn; corroborated by WO-2611-01",Imre Kader,2026-11-02
+maintenance.filler.blame,the filler,,2026-11-02,2026-11-02,unverified,shift-leads-group-chat.txt,"line 31; 02/11/2026, 09:30",Dario Vance,2026-11-02
+production.line_b.batches,4,batch,2026-11-02,2026-11-02,disputed,shift-leads-group-chat.txt,"line 32; 03/11/2026, 07:20; yesterday; ERP posts 2 line B orders that day",Kasia Morel,2026-11-03
+production.line_b.speed,reduced,,2026-11-02,2026-11-02,verified,shift-leads-group-chat.txt,"line 32; 03/11/2026, 07:20; corroborated by both fillers at 60%",Kasia Morel,2026-11-03
+elec.total_usd,56238.89,USD,2026-10-01,2026-10-31,verified,shift-leads-group-chat.txt,"line 33; 05/11/2026, 11:02; matches IMG_4471.jpg",Tomas Reyes,2026-11-05
+energy.gas.billing,separate bill,,,,unverified,shift-leads-group-chat.txt,"line 33; 05/11/2026, 11:02; gas comes on a separate bill",Tomas Reyes,2026-11-05
+quality.signoff.friday_afternoon,Monday,,2026-11-06,2026-11-09,disputed,shift-leads-group-chat.txt,"line 34; 06/11/2026, 16:10; Friday afternoon results",Greta Solberg,2026-11-06
+maintenance.filler.valves,fitted on A and B,,2026-11-07,2026-11-07,verified,shift-leads-group-chat.txt,"line 35; 07/11/2026, 13:30; corroborated by WO-2611-01",Imre Kader,2026-11-07
+maintenance.chiller_1.trip_time,03:10,,2026-11-09,2026-11-09,unverified,shift-leads-group-chat.txt,"line 36; 09/11/2026, 07:20; security called; clock time is not on WO-2611-02",Imre Kader,2026-11-09
+maintenance.chiller_1.state,tripped,,2026-11-09,2026-11-09,verified,shift-leads-group-chat.txt,"line 36; 09/11/2026, 07:20; corroborated by WO-2611-02",Imre Kader,2026-11-09
+maintenance.cold_store.reading,4.8,,2026-11-09,2026-11-09,incomplete,shift-leads-group-chat.txt,"line 36; 09/11/2026, 07:20; says degrees; scale not stated; scan 4.9 C is a later reading",Imre Kader,2026-11-09
+maintenance.chiller_1.state,out,,2026-11-09,2026-11-13,verified,shift-leads-group-chat.txt,"line 37; 09/11/2026, 08:15; back in service 13 November",Imre Kader,2026-11-09
+maintenance.chiller_2.charge_pct,45,%,2026-11-09,2026-11-13,verified,shift-leads-group-chat.txt,"line 37; 09/11/2026, 08:15; low on refrigerant; corroborated by WO-2611-03",Imre Kader,2026-11-09
+planning.cold_product.this_week,less,,2026-11-09,2026-11-15,unverified,shift-leads-group-chat.txt,"line 37; 09/11/2026, 08:15; plan less cold product this week",Imre Kader,2026-11-09
+planning.glass.cover_target,none,,2026-11-11,,disputed,shift-leads-group-chat.txt,"line 38; 11/11/2026, 07:55; says it never had one",Nell Okafor,2026-11-11
+planning.glass.supply_mode,make to order,,2026-11-11,,disputed,shift-leads-group-chat.txt,"line 38; 11/11/2026, 07:55; do not build glass stock",Nell Okafor,2026-11-11
+planning.glass.cover_target.endorsed_by,Greta Solberg,,2026-11-11,2026-11-11,disputed,shift-leads-group-chat.txt,"line 39; 11/11/2026, 08:02; agrees with no glass cover target",Greta Solberg,2026-11-11
+maintenance.cold_store.condition,warm,,2026-11-12,2026-11-12,unverified,shift-leads-group-chat.txt,"line 40; 12/11/2026, 14:10; question; scan reads 4.9 C at 14:00 the same day",Dario Vance,2026-11-12
+logistics.customer_collection,15:00,,2026-11-12,2026-11-12,unverified,shift-leads-group-chat.txt,"line 40; 12/11/2026, 14:10",Dario Vance,2026-11-12
+procurement.halvorsen.price_sheet_received,yes,,2026-11-13,2026-11-13,verified,shift-leads-group-chat.txt,"line 41; 13/11/2026, 09:00; workbook created 2026-11-13T09:30:00Z",Tomas Reyes,2026-11-13
+procurement.halvorsen.review,not yet,,2026-11-13,2026-11-13,unverified,shift-leads-group-chat.txt,"line 41; 13/11/2026, 09:00; will look next week",Tomas Reyes,2026-11-13
+maintenance.chiller_2.state,leak repaired and recharged,,2026-11-13,2026-11-13,verified,shift-leads-group-chat.txt,"line 42; 13/11/2026, 16:30; corroborated by WO-2611-03",Imre Kader,2026-11-13
+maintenance.chiller_1.state,back in service,,2026-11-13,2026-11-13,verified,shift-leads-group-chat.txt,"line 42; 13/11/2026, 16:30; corroborated by WO-2611-02",Imre Kader,2026-11-13
+maintenance.hot_water.sunday_timer,heating,,2026-11-15,2026-11-15,disputed,shift-leads-group-chat.txt,"line 43; 17/11/2026, 05:52; security says from 10:00; tank already hot when the night shift arrived",Sana Whitlow,2026-11-17
+maintenance.hot_water.sunday_timer,off,,2026-11-17,2026-11-17,disputed,shift-leads-group-chat.txt,"line 44; 17/11/2026, 07:30; says he set it in October",Imre Kader,2026-11-17
+water.ro.permeate,2.5,m3/h,2026-11-16,2026-11-16,verified,shift-leads-group-chat.txt,"line 45; 17/11/2026, 10:20; since yesterday; corroborated by the scan",Imre Kader,2026-11-17
+water.ro.permeate_normal,14,m3/h,,,verified,shift-leads-group-chat.txt,"line 45; 17/11/2026, 10:20; corroborated by the scan value 14.0",Imre Kader,2026-11-17
+water.ro.condition,fouled,,2026-11-16,,verified,shift-leads-group-chat.txt,"line 45; 17/11/2026, 10:20; corroborated by WO-2611-04",Imre Kader,2026-11-17
+water.ro.daily_blend_volume,unknown,L,2026-11-17,2026-11-17,incomplete,shift-leads-group-chat.txt,"line 47; 17/11/2026, 10:45; question on line 46 unanswered; no later daily litre figure",Imre Kader,2026-11-17
+quality.batches_signed,5,batch,2026-11-19,2026-11-19,disputed,shift-leads-group-chat.txt,"line 48; 19/11/2026, 15:58; ERP posts 4 orders on 2026-11-19",Greta Solberg,2026-11-19
+quality.lab.waiting_on_ro,yes,,2026-11-19,2026-11-19,unverified,shift-leads-group-chat.txt,"line 48; 19/11/2026, 15:58",Greta Solberg,2026-11-19
+water.ro.permeate,2.3,m3/h,2026-11-23,2026-11-23,verified,shift-leads-group-chat.txt,"line 49; 23/11/2026, 07:05; corroborated by the scan and WO-2611-05",Imre Kader,2026-11-23
+maintenance.ro.membranes_due,2026-12-04,,2026-12-04,2026-12-04,verified,shift-leads-group-chat.txt,"line 49; 23/11/2026, 07:05; corroborated by WO-2611-05",Imre Kader,2026-11-23
+planning.stockout_risk,will run out,,2026-11-24,,unverified,shift-leads-group-chat.txt,"line 50; 24/11/2026, 09:40; two weeks of this",Dario Vance,2026-11-24
+production.line_b.pack,PET only,,2026-11-23,2026-11-29,verified,shift-leads-group-chat.txt,"line 51; 25/11/2026, 11:15; ERP 23-27 November line B orders are all PET",Nell Okafor,2026-11-25
+production.line_a.state,mostly idle,,2026-11-23,2026-11-29,disputed,shift-leads-group-chat.txt,"line 51; 25/11/2026, 11:15; ERP 23-27 November line A is 5 can orders, 99439.5 L",Nell Okafor,2026-11-25
+elec.november_bill.timing,early next month,,2026-12-01,,verified,shift-leads-group-chat.txt,"line 52; 27/11/2026, 16:20; IMG_4502.jpg bill date is 2026-12-03",Tomas Reyes,2026-11-27
+maintenance.saturday_deep_clean.start,14:30,,2026-11-28,2026-11-28,unverified,shift-leads-group-chat.txt,"line 53; 28/11/2026, 12:40; Saturday deep clean starts 14:30 today",Sana Whitlow,2026-11-28
+maintenance.hot_water.tank_drained,18:00,,2026-11-28,2026-11-28,unverified,shift-leads-group-chat.txt,"line 53; 28/11/2026, 12:40",Sana Whitlow,2026-11-28

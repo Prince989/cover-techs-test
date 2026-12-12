@@ -1,0 +1,565 @@
+"""Parsers, refusals, and order independence. OCR cases skip without Tesseract."""
+
+from __future__ import annotations
+
+import csv
+import os
+import shutil
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+from openpyxl import Workbook
+
+from ingester.parsers.chat_txt import parse_chat
+from ingester.parsers.erp_csv import parse_erp
+from ingester.pipeline import run
+from ingester.locale_parse import parse_number
+from ingester.schema import Refuse
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def write(path: Path, text: str) -> None:
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def rows_of(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def facts(path: Path) -> list[dict]:
+    return [row for row in rows_of(path) if row["fact"] != "file"]
+
+
+def summaries(path: Path) -> list[dict]:
+    return [row for row in rows_of(path) if row["fact"] == "file"]
+
+
+def erp(order, material, line, when, qty, uom="L") -> str:
+    return f"{order};{material};{line};{when};{qty};{uom}\n"
+
+
+ERP_HEADER = "Prod. order;Material;Line;Posting date;Qty;UoM\n"
+
+
+def test_comma_decimal_needs_no_dot_sibling():
+    assert parse_number("19896,0") == Decimal("19896.0")
+    assert parse_number("12,45") == Decimal("12.45")
+    assert parse_number("19,896.50") == Decimal("19896.50")
+    assert parse_number("19.896,50") == Decimal("19896.50")
+    with pytest.raises(Refuse):
+        parse_number("19,896")
+    assert parse_number("19,896", "dot") == Decimal("19896")
+
+
+def test_european_erp_and_us_erp(tmp_path: Path):
+    eu = tmp_path / "eu.csv"
+    write(eu, "Order;Material;Line;Date;Qty;UoM\n"
+          "PO-1;SKU-1;A;15/03/2026;19896,0;L\n"
+          "PO-2;SKU-2;B;16/03/2026;9937,5;L\n")
+    got = parse_erp(eu)
+    assert sum(Decimal(row["value"]) for row in got) == Decimal("29833.5")
+    assert {row["period_start"] for row in got} == {"2026-03-15", "2026-03-16"}
+
+    us = tmp_path / "us.csv"
+    write(us, "Order,Material,Line,Date,Qty,UoM\n"
+          "PO-1,SKU-1,A,03/15/2026,10.5,L\n"
+          "PO-2,SKU-2,B,03/21/2026,2.0,L\n")
+    got = parse_erp(us)
+    assert {row["period_start"] for row in got} == {"2026-03-15", "2026-03-21"}
+
+    mixed = tmp_path / "mixed.csv"
+    write(mixed, "Order;Material;Line;Date;Qty;UoM\n"
+          "PO-1;SKU-1;A;15/03/2026;19878.0;L\n"
+          "PO-2;SKU-2;B;16/03/2026;9937,5;L\n")
+    got = parse_erp(mixed)
+    assert sum(Decimal(row["value"]) for row in got) == Decimal("29815.5")
+
+
+def test_ambiguous_dates_and_numbers_refuse(tmp_path: Path):
+    dates = tmp_path / "dates.csv"
+    write(dates, ERP_HEADER + erp("PO-1", "SKU-1", "A", "03/04/2026", "10.0")
+          + erp("PO-2", "SKU-2", "B", "04/05/2026", "11.0"))
+    with pytest.raises(Refuse, match="slash"):
+        parse_erp(dates)
+
+    numbers = tmp_path / "numbers.csv"
+    write(numbers, ERP_HEADER.replace("Posting date", "Date")
+          + "PO-1;SKU-1;A;2026-03-15;19,896;L\n"
+          + "PO-2;SKU-2;B;2026-03-16;20,000;L\n")
+    with pytest.raises(Refuse, match="ambiguous number"):
+        parse_erp(numbers)
+
+
+def test_missing_column_and_duplicate(tmp_path: Path):
+    broken = tmp_path / "broken.csv"
+    write(broken, "Order;Date;Qty\nPO-1;15/03/2026;10,0\n")
+    with pytest.raises(Refuse, match="missing required columns"):
+        parse_erp(broken)
+
+    header_only = tmp_path / "empty.csv"
+    write(header_only, ERP_HEADER)
+    with pytest.raises(Refuse, match="no data rows"):
+        parse_erp(header_only)
+
+    dup = tmp_path / "dup.csv"
+    body = erp("PO-1", "SKU-1", "A", "15/03/2026", "10.5")
+    write(dup, ERP_HEADER + body + body)
+    got = parse_erp(dup)
+    assert [row["status"] for row in got] == ["verified", "duplicate"]
+    assert "row 2" in got[1]["source_place"]
+
+
+BILL = """\
+NORTH GRID Electricity bill
+Account number: 10-10-10
+Meter: EL-1
+Bill date: 05/11/2026
+Billing period: 01/10/2026 to 31/10/2026 (31 days)
+Day 1000 1500 kWh A
+Night 200 450 kWh A
+Maximum demand 10 kW R
+Day energy 07:00-24:00 500 kWh $0.10/kWh $50.00
+Night energy 00:00-07:00 250 kWh $0.05/kWh $12.50
+Standing charge 31 days $1.00/day $31.00
+Demand charge 10 kW $2.00/kW $20.00
+Total due $113.50
+Please pay by 26/11/2026. Previous balance $0.00.
+"""
+
+
+def test_bill_text_balances_and_refuses_bad_type():
+    from ingester.parsers.bill_image import parse_bill_text
+
+    got = parse_bill_text(BILL, "bill.jpg")
+    total = next(row for row in got if row["fact"] == "elec.total_usd")
+    assert total["value"] == "113.5" or Decimal(total["value"]) == Decimal("113.50")
+    assert total["status"] == "verified"
+    assert total["unit"] == "USD"
+    assert "$ inferred as USD" in total["source_place"]
+
+    bad = BILL.replace("kWh A", "kWh X", 1)
+    with pytest.raises(Refuse, match="read type"):
+        parse_bill_text(bad, "bill.jpg")
+    garbled = BILL.replace("Night 200 450 kWh A", "Night 200 450 kWh l=")
+    with pytest.raises(Refuse, match="read type"):
+        parse_bill_text(garbled, "bill.jpg")
+    wrong = BILL.replace("Total due $113.50", "Total due $999.00")
+    with pytest.raises(Refuse, match="arithmetic"):
+        parse_bill_text(wrong, "bill.jpg")
+    assert "l=" not in (ROOT / "ingester" / "parsers" / "bill_image.py").read_text(encoding="utf-8")
+
+
+def test_eur_price_list_and_inheritance(tmp_path: Path):
+    from ingester.parsers.price_xlsx import parse_workbook
+
+    book = Workbook()
+    sheet = book.active
+    sheet.title = "List"
+    sheet["A1"] = "Prices in EUR, valid 15/03/2026 to 16/03/2027."
+    sheet["A2"] = "Code"
+    sheet["B2"] = "Description"
+    sheet["C2"] = "Unit"
+    sheet["D2"] = "Price"
+    sheet["A3"] = "CAN-1"
+    sheet["B3"] = "Can"
+    sheet["C3"] = "per 1,000"
+    sheet["D3"] = 12.5
+    path = tmp_path / "eur.xlsx"
+    book.save(path)
+    got = parse_workbook(path)
+    price = next(row for row in got if row["fact"] == "packaging.price_usd.CAN-1")
+    assert price["unit"].startswith("EUR")
+    assert price["unit"].endswith("/1000")
+    assert price["status"] == "verified"
+
+    both = Workbook()
+    first = both.active
+    first.title = "Signed"
+    first["A1"] = "Prices in EUR. Signed A. Example."
+    first["A2"] = "Code"
+    first["B2"] = "Unit"
+    first["C2"] = "Price"
+    first["A3"] = "CAN-1"
+    first["B3"] = "per 1,000"
+    first["C3"] = 10
+    second = both.create_sheet("Update")
+    second["A1"] = "Price ($)"
+    second["A2"] = "Code"
+    second["B2"] = "Unit"
+    second["C2"] = "Price ($)"
+    second["A3"] = "CAN-1"
+    second["B3"] = "per 1,000"
+    second["C3"] = 11
+    inherited = tmp_path / "inherit.xlsx"
+    both.save(inherited)
+    got = parse_workbook(inherited)
+    units = {row["unit"] for row in got if row["fact"].startswith("packaging.price")}
+    assert units == {"EUR/1000"}
+
+    clash = Workbook()
+    left = clash.active
+    left.title = "A"
+    left["A1"] = "Prices in US dollars"
+    left["A2"] = "Code"
+    left["B2"] = "Unit"
+    left["C2"] = "Price"
+    left["A3"] = "CAN-1"
+    left["B3"] = "per 1,000"
+    left["C3"] = 10
+    right = clash.create_sheet("B")
+    right["A1"] = "Prices in CAD"
+    right["A2"] = "Code"
+    right["B2"] = "Unit"
+    right["C2"] = "Price"
+    right["A3"] = "CAN-1"
+    right["B3"] = "per 1,000"
+    right["C3"] = 12
+    clash_path = tmp_path / "clash.xlsx"
+    clash.save(clash_path)
+    with pytest.raises(Refuse, match="currenc"):
+        parse_workbook(clash_path)
+
+
+def test_formula_and_unknown_workbook(tmp_path: Path):
+    from ingester.parsers.price_xlsx import parse_workbook
+
+    book = Workbook()
+    sheet = book.active
+    sheet["A1"] = "Prices in USD"
+    sheet["A2"] = "Code"
+    sheet["B2"] = "Unit"
+    sheet["C2"] = "Price"
+    sheet["A3"] = "CAN-1"
+    sheet["B3"] = "per 1,000"
+    sheet["C3"] = "=1+1"
+    path = tmp_path / "formula.xlsx"
+    book.save(path)
+    with pytest.raises(Refuse, match="formula"):
+        parse_workbook(path)
+
+    empty_price = Workbook()
+    sheet = empty_price.active
+    sheet["A1"] = "Prices in USD"
+    sheet["A2"] = "Code"
+    sheet["B2"] = "Unit"
+    sheet["C2"] = "Price"
+    sheet["A3"] = "CAN-1"
+    sheet["B3"] = "per 1,000"
+    sheet["C3"] = None
+    path = tmp_path / "none.xlsx"
+    empty_price.save(path)
+    with pytest.raises(Refuse, match="missing price"):
+        parse_workbook(path)
+
+    notes = Workbook()
+    notes.active["A1"] = "See the other file."
+    path = tmp_path / "notes.xlsx"
+    notes.save(path)
+    with pytest.raises(Refuse, match="unknown layout"):
+        parse_workbook(path)
+
+
+def test_chat_correction_and_non_chat(tmp_path: Path):
+    path = tmp_path / "chat.txt"
+    write(path, "\n".join([
+        "Plant chat",
+        "26/10/2026, 08:00 - Ada North: Clocks went back on Sunday.",
+        "02/11/2026, 09:14 - Ada North: Filler A down to 60% speed.",
+        "02/11/2026, 09:16 - Ada North: Sorry, both fillers, A and B. Both at 60%.",
+        "14/10/2026, 07:58 - Bea West: Every product keeps two weeks of cover.",
+        "11/11/2026, 07:55 - Bea West: Glass has no cover target.",
+        "19/10/2026, 07:40 - Bea West: A changeover is 30 minutes.",
+        "19/10/2026, 07:52 - Cal East: Not on line B it isn't.",
+        "06/10/2026, 05:55 - Sana West: Hot tank at 84.",
+    ]) + "\n")
+    got = parse_chat(path)
+    filler = [row for row in got if row["fact"] == "maintenance.filler.speed_state"]
+    assert any(row["status"] == "superseded" and "60" in row["value"] for row in filler)
+    assert any("A and B" in row["value"] and row["status"] != "superseded" for row in filler)
+    covers = [row for row in got if "cover" in row["fact"]]
+    assert {row["value"] for row in covers} == {"2", "none"}
+    assert any(row["value"] == "84" and row["status"] == "incomplete" and row["unit"] == "" for row in got)
+
+    blank = tmp_path / "blank.txt"
+    write(blank, "   \n")
+    with pytest.raises(Refuse):
+        parse_chat(blank)
+    prose = tmp_path / "prose.txt"
+    write(prose, "Hello\nThis is not a chat.\n")
+    with pytest.raises(Refuse, match="chat"):
+        parse_chat(prose)
+
+
+def test_folder_refusals_and_idempotency(tmp_path: Path):
+    folder = tmp_path / "in"
+    folder.mkdir()
+    write(folder / "notes.txt", "Hello\nThis is not a chat.\n")
+    (folder / "blob.bin").write_bytes(b"\x00\x01")
+    (folder / "sheet.docx").write_bytes(b"PK\x00not-a-workbook")
+    (folder / "bad.jpg").write_bytes(b"this is not a jpeg")
+    out = tmp_path / "out.csv"
+    assert run(folder, out) == 0
+    summary = {row["source_file"]: row for row in summaries(out)}
+    assert set(summary) == {"notes.txt", "blob.bin", "sheet.docx", "bad.jpg"}
+    assert all(row["status"] == "refused" and row["value"] == "0" for row in summary.values())
+    assert facts(out) == []
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    empty_out = tmp_path / "empty.csv"
+    assert run(empty, empty_out) == 0
+    assert rows_of(empty_out) == []
+
+    first = tmp_path / "a"
+    second = tmp_path / "b"
+    for directory, names in ((first, ("m.csv", "z.txt")), (second, ("z.txt", "m.csv"))):
+        directory.mkdir()
+        write(directory / "m.csv", "Order;Material;Line;Date;Qty;UoM\n"
+              "PO-1;SKU-1;A;15/03/2026;19896,0;L\n")
+        write(directory / "z.txt", "26/10/2026, 08:00 - Ada North: Clocks went back.\n"
+              "02/11/2026, 09:14 - Ada North: Filler A down to 60% speed.\n"
+              "02/11/2026, 09:16 - Ada North: Sorry, both fillers, A and B. Both at 60%.\n")
+    out1 = tmp_path / "1.csv"
+    out2 = tmp_path / "2.csv"
+    run(first, out1)
+    run(first, tmp_path / "1b.csv")
+    run(second, out2)
+    assert out1.read_bytes() == (tmp_path / "1b.csv").read_bytes()
+    assert out1.read_bytes() == out2.read_bytes()
+
+    renamed = tmp_path / "renamed"
+    renamed.mkdir()
+    write(renamed / "omega.csv", (first / "m.csv").read_text(encoding="utf-8"))
+    out3 = tmp_path / "3.csv"
+    run(renamed, out3)
+
+    def payload(path: Path) -> list:
+        return sorted(
+            (row["fact"], row["value"], row["status"], row["period_start"])
+            for row in facts(path)
+        )
+    assert [item for item in payload(out3) if item[0].startswith("packing")] == [
+        item for item in payload(out1) if item[0].startswith("packing")
+    ]
+    assert payload(out1) != []
+
+
+def test_ocr_module_imports_pymupdf():
+    source = (ROOT / "ingester" / "ocr.py").read_text(encoding="utf-8")
+    assert "import fitz" not in source
+    assert "import pymupdf" in source
+
+
+def test_work_order_separators_and_open_period(tmp_path: Path):
+    from ingester.parsers.report_pdf import parse_report_text
+
+    text = "\n".join([
+        "Maintenance report",
+        "Report date: 23/11/2026",
+        "1. Work orders this month",
+        "WO-100 15/02/2026 Pump Seal worn Closed 16/02/2026",
+        "WO-200 = 23/11/2026 RO unit CIP 20/11 no gain Open",
+        "WO-201 | 24/11/2026 Tank Reset Open",
+        "WO-202 : 25/11/2026 Valve Seated Open",
+        "WO-203 ; 26/11/2026 Motor Checked Open",
+        "WO-204 \u00a9 27/11/2026 Screen Replaced Open",
+    ])
+    got = parse_report_text(text, "report.pdf")
+    assert any(row["fact"] == "maintenance.wo.WO-200.opened" for row in got)
+    opened = next(row for row in got if row["fact"] == "maintenance.wo.WO-200.status")
+    assert opened["value"] == "Open"
+    assert opened["period_start"] == "2026-11-23"
+    assert opened["period_end"] == ""
+    closed = next(row for row in got if row["fact"] == "maintenance.wo.WO-100.status")
+    assert closed["value"] == "Closed"
+    assert closed["period_end"] == "2026-02-16"
+    for ident in ("WO-201", "WO-202", "WO-203", "WO-204"):
+        row = next(item for item in got if item["fact"] == f"maintenance.wo.{ident}.status")
+        assert row["value"] == "Open"
+        assert row["period_end"] == ""
+
+
+def test_moq_unit_and_thousands(tmp_path: Path):
+    from ingester.parsers.price_xlsx import parse_workbook
+
+    book = Workbook()
+    sheet = book.active
+    sheet.title = "List"
+    sheet["A1"] = "Prices in USD"
+    sheet["A2"] = "Code"
+    sheet["B2"] = "Unit"
+    sheet["C2"] = "Price"
+    sheet["D2"] = "Min. order"
+    sheet["A3"] = "CAN-1"
+    sheet["B3"] = "per 1,000"
+    sheet["C3"] = 96.40
+    sheet["D3"] = "50,000"
+    sheet["A4"] = "LBL-1"
+    sheet["B4"] = "per label"
+    sheet["C4"] = 0.0415
+    sheet["D4"] = "100,000"
+    sheet["A5"] = "FILM-1"
+    sheet["B5"] = "per kg"
+    sheet["C5"] = 2.95
+    sheet["D5"] = "500"
+    path = tmp_path / "moq.xlsx"
+    book.save(path)
+    got = parse_workbook(path)
+    units = {row["fact"]: (row["value"], row["unit"]) for row in got if row["fact"].startswith("packaging.moq.")}
+    assert units["packaging.moq.CAN-1"] == ("50000", "pc")
+    assert units["packaging.moq.LBL-1"] == ("100000", "pc")
+    assert units["packaging.moq.FILM-1"] == ("500", "kg")
+
+    bare = Workbook()
+    sheet = bare.active
+    sheet["A1"] = "Prices in USD"
+    sheet["A2"] = "Code"
+    sheet["B2"] = "Unit"
+    sheet["C2"] = "Price"
+    sheet["D2"] = "Min. order"
+    sheet["A3"] = "CAN-1"
+    sheet["B3"] = "per 1,000"
+    sheet["C3"] = 10
+    sheet["D3"] = "19,896"
+    path = tmp_path / "ambiguous.xlsx"
+    bare.save(path)
+    got = parse_workbook(path)
+    assert any(row["fact"] == "packaging.price_usd.CAN-1" for row in got)
+    assert not any(row["fact"].startswith("packaging.moq.") for row in got)
+
+
+def test_text_layer_report(tmp_path: Path):
+    pymupdf = pytest.importorskip("pymupdf")
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), (
+        "Maintenance report\n"
+        "Prepared by: Ada North\n"
+        "Report date: 15/02/2026\n"
+        "1. Work orders this month\n"
+        "WO-100 15/02/2026 Pump Seal worn Closed 16/02/2026\n"
+        "2. Measurements\n"
+        "RO permeate flow, normal 14.0 m3/h\n"
+    ))
+    path = tmp_path / "report.pdf"
+    doc.save(path)
+    doc.close()
+    folder = tmp_path / "docs"
+    folder.mkdir()
+    path.replace(folder / "report.pdf")
+    out = tmp_path / "report-out.csv"
+    assert run(folder, out) == 0
+    summary = summaries(out)[0]
+    assert summary["status"] == "read"
+    assert any(row["fact"] == "maintenance.wo.WO-100.opened" for row in facts(out))
+    assert any(row["value"] == "14" and row["unit"] == "m3/h" for row in facts(out))
+
+
+def _font() -> str | None:
+    for candidate in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        r"C:\Windows\Fonts\arial.ttf",
+    ):
+        if Path(candidate).is_file():
+            return candidate
+    return None
+
+
+@pytest.mark.skipif(shutil.which("tesseract") is None, reason="tesseract is not installed")
+def test_rotated_bill_image(tmp_path: Path):
+    font_path = _font()
+    if font_path is None:
+        pytest.skip("no font to draw a bill")
+    from PIL import Image, ImageDraw, ImageFont
+
+    image = Image.new("RGB", (1400, 900), "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype(font_path, 28)
+    draw.multiline_text((40, 40), BILL, fill="black", font=font, spacing=8)
+    turned = image.rotate(90, expand=True)
+    folder = tmp_path / "bills"
+    folder.mkdir()
+    turned.save(folder / "turned.jpg", quality=95)
+    out = tmp_path / "bill.csv"
+    assert run(folder, out) == 0
+    summary = summaries(out)[0]
+    assert summary["status"] == "read", summary["source_place"]
+    total = next(row for row in facts(out) if row["fact"] == "elec.total_usd")
+    assert Decimal(total["value"]) == Decimal("113.50")
+
+
+def _data_dir() -> Path | None:
+    env = os.environ.get("DATA_DIR")
+    if env and Path(env).is_dir():
+        return Path(env)
+    for parent in ROOT.parents:
+        candidate = parent / "data"
+        marker = candidate / "ERP_export_packing_Nov2026.csv"
+        if marker.is_file():
+            return candidate
+    return None
+
+
+@pytest.mark.skipif(shutil.which("tesseract") is None, reason="tesseract is not installed")
+def test_data_folder_invariants():
+    data = _data_dir()
+    if data is None:
+        pytest.skip("data folder is not available")
+    out = Path(os.environ.get("TMPDIR", os.environ.get("TEMP", "/tmp"))) / "shallows-e2e.csv"
+    assert run(data, out) == 0
+    body = facts(out)
+    files = {row["source_file"]: row for row in summaries(out)}
+    for name in (
+        "ERP_export_packing_Nov2026.csv",
+        "Halvorsen_price_list_2026.xlsx",
+        "IMG_4471.jpg",
+        "scan_20261130_0912.pdf",
+        "shift-leads-group-chat.txt",
+    ):
+        assert files[name]["status"] == "read", files[name]["source_place"]
+    packing = [row for row in body if row["fact"].startswith("packing.batch_litres.")]
+    verified = [row for row in packing if row["status"] == "verified"]
+    duplicate = [row for row in packing if row["status"] == "duplicate"]
+    assert len(verified) == 107
+    assert sum(Decimal(row["value"]) for row in verified) == Decimal("1521652.0")
+    assert len(duplicate) == 5
+    assert sum(Decimal(row["value"]) for row in duplicate) == Decimal("59663.5")
+
+    october = [
+        row for row in body
+        if row["fact"] == "elec.total_usd" and row["period_start"] == "2026-10-01"
+        and row["source_file"] == "IMG_4471.jpg"
+    ]
+    assert october and october[0]["status"] == "verified"
+    assert Decimal(october[0]["value"]) == Decimal("56238.89")
+
+    november = files.get("IMG_4502.jpg")
+    assert november is not None
+    if november["status"] == "read":
+        nov_total = [
+            row for row in body
+            if row["fact"] == "elec.total_usd" and row["source_file"] == "IMG_4502.jpg"
+        ]
+        assert Decimal(nov_total[0]["value"]) == Decimal("54956.00")
+        assert nov_total[0]["status"] == "estimated"
+        previous = [
+            row["value"] for row in body
+            if row["source_file"] == "IMG_4502.jpg" and row["fact"].endswith("previous_kwh")
+        ]
+        assert "6404360" in previous and "1406759" in previous
+
+    prices = [row for row in body if row["fact"].startswith("packaging.price_usd.")]
+    assert sum(1 for row in prices if row["status"] == "verified") == 13
+    assert sum(1 for row in prices if row["status"] == "disputed") == 13
+    end = next(row for row in prices if row["fact"].endswith("END-202-T") and row["status"] == "verified")
+    assert Decimal(end["value"]) == Decimal("22.60")
+    assert "D9:D10" in end["source_place"]
+    assert any("ignore the earlier list" in row["value"].lower() and row["status"] == "disputed" for row in body)
+    assert any(row["fact"].endswith("CAN-330-B") and row["status"] == "verified" for row in prices)
+    assert any(row["fact"].startswith("maintenance.wo.WO-2611-01") for row in body)
+    assert any(row["value"] in {"2.5", "2.50"} and row["unit"].startswith("m3") for row in body)
+    assert any(row["status"] == "superseded" and "60" in row["value"] for row in body)
+    assert any("cover" in row["fact"] and row["status"] == "disputed" for row in body)
