@@ -139,9 +139,9 @@ def parse_chat(path: Path) -> list[dict]:
             add("planning.cover_weeks", "none", "", "unverified", message["when"], "", topic="cover")
             made[-1]["period_end"] = ""
 
-        if re.search(r"timer|heating", low) and re.search(r"\boff\b|was heating|heating on", low):
-            value = "heating" if re.search(r"was heating|heating on", low) else "off"
-            add("maintenance.hot_water.sunday_timer", value, "", "unverified", message["when"], message["when"], topic="timer")
+        timer_value = _sunday_timer_value(low)
+        if timer_value:
+            add("maintenance.hot_water.sunday_timer", timer_value, "", "unverified", message["when"], message["when"], topic="timer")
 
         if re.search(r"nothing big runs at night|nights only clean", low):
             add("production.night_activity", "clean only", "", "unverified", message["when"], "", topic="night")
@@ -206,6 +206,28 @@ def parse_chat(path: Path) -> list[dict]:
             previous_by_speaker[message["speaker"]] = {"at": stamp, "rows": made}
         facts.extend(made)
     return facts
+
+
+def _sunday_timer_value(low: str) -> str | None:
+    """Hot-water Sunday timer only. Negated heating is off, not on.
+
+    A compressor or Saturday timer is a different fact and is not stored here.
+    A positive heating report in the same line beats "I thought it was off".
+    """
+    if not re.search(r"hot[\s-]?water|\btank\b|\bsunday\b", low):
+        return None
+    without_negation = re.sub(
+        r"\b(?:no|not|n't|without)\b(?:\s+\w+){0,3}\s+heating\b",
+        " ",
+        low,
+    )
+    if re.search(r"\b(?:was heating|heating on|still heating)\b", without_negation):
+        return "heating"
+    if re.search(r"\b(?:set to off|switched off|turned off)\b|\boff\b", low):
+        return "off"
+    if re.search(r"\b(?:no|not|n't|without)\b(?:\s+\w+){0,3}\s+heating\b", low):
+        return "off"
+    return None
 
 
 def _stamp(day: str, clock: str) -> datetime:

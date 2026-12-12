@@ -293,6 +293,22 @@ def test_chat_correction_and_non_chat(tmp_path: Path):
         parse_chat(prose)
 
 
+def test_sunday_timer_negation_and_context(tmp_path: Path):
+    path = tmp_path / "chat.txt"
+    write(path, "\n".join([
+        "Plant chat",
+        "12/10/2026, 08:45 - Imre Kader: Hot-water tank timer set to off on Sundays again. No more heating on the closed day.",
+        "13/10/2026, 13:50 - Ravi Lindqvist: FYI the compressors go off at 14:00 on Saturday. The timer does it.",
+        "17/11/2026, 05:52 - Sana Whitlow: Hot-water tank was already hot. Security says it was heating on Sunday from 10 in the morning. I thought the timer was off?",
+    ]) + "\n")
+    got = [row for row in parse_chat(path) if row["fact"] == "maintenance.hot_water.sunday_timer"]
+    by_day = {row["period_start"]: row for row in got}
+    assert set(by_day) == {"2026-10-12", "2026-11-17"}
+    assert by_day["2026-10-12"]["value"] == "off"
+    assert by_day["2026-11-17"]["value"] == "heating"
+    assert all(row["stated_by"] != "Ravi Lindqvist" for row in got)
+
+
 def test_folder_refusals_and_idempotency(tmp_path: Path):
     folder = tmp_path / "in"
     folder.mkdir()
