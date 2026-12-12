@@ -14,3 +14,10 @@ From `work/shallows-ingest/`, run `python ingest.py INPUT_FOLDER OUTPUT.csv`.
 - `shallows-ingest/` — the ingestion program
 
 Inside `shallows-ingest/`, `ingest.py` is the command. The package is `ingester/` (`pipeline.py` walks the folder and writes the CSV; `locale_parse.py` reads dates and numbers; `parsers/` holds one module per document kind). `python -m pytest -v` runs the tests. `Dockerfile`, `requirements.txt`, and `apt.txt` are the Ubuntu 24.04 install.
+
+## Depth 3 (Deep water)
+
+- `deep-design.pdf` — the assistant on one page: memory, where code decides and where a model decides, and the test for each stage
+- `deep-build-design.py` — rebuilds that page from `shore-facts.csv` and the ingested CSV
+
+From the repo root, run `python work/deep-build-design.py`.
