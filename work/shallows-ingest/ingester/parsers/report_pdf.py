@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from ingester.locale_parse import num_str, order_for_texts, parse_date, parse_month_name, parse_number
+from ingester.locale_parse import column_hint, num_str, order_for_texts, parse_date, parse_month_name, parse_number
 from ingester.ocr import ocr_path
 from ingester.schema import Refuse, fact
 
@@ -31,12 +31,25 @@ def looks_like_report(text: str) -> bool:
     return "work order" in low or "measurements" in low or bool(re.search(r"\bwo[-–]?\d", low))
 
 
+def _normalize_dashes(text: str) -> str:
+    return text.replace("−", "-").replace("–", "-")
+
+
+def _number_hint(text: str) -> str:
+    tokens = []
+    for token in re.findall(r"-?\d[\d.,]*", text):
+        tokens.append(token.lstrip("+-"))
+    return column_hint(tokens)
+
+
 def parse_report_text(text: str, source: str) -> list[dict]:
+    text = _normalize_dashes(text)
     if looks_like_bill_not_report(text):
         raise Refuse("unrecognised layout")
     if not looks_like_report(text):
         raise Refuse("unrecognised layout")
     order = order_for_texts([text])
+    hint = _number_hint(text)
     facts: list[dict] = []
     who = ""
     prepared = re.search(r"prepared by:\s*([^,\n]+)", text, re.I)
@@ -80,7 +93,11 @@ def parse_report_text(text: str, source: str) -> list[dict]:
                 ))
             body = wo.group("body")
             speed = re.search(r"(\d+(?:\.\d+)?)\s*%", body)
-            if speed and re.search(r"filler", body, re.I) and re.search(r"\b(?:a|aand)\b", body, re.I) and re.search(r"\bb\b", body, re.I):
+            filler_a = re.search(r"\bfiller\s+a(?:and|\s+and)?\b", body, re.I)
+            filler_b = re.search(r"\bfiller\s+b\b", body, re.I) or (
+                filler_a and re.search(r"\bb\b", body, re.I)
+            )
+            if speed and filler_a and filler_b:
                 facts.append(fact(
                     "maintenance.filler.speed_state", f"A and B at {speed.group(1)}%", "",
                     opened, end, "verified", source, place, who, stated, authority="report",
@@ -89,7 +106,7 @@ def parse_report_text(text: str, source: str) -> list[dict]:
         meas = MEAS.match(line)
         if meas:
             label = meas.group("label").strip(" ,:-")
-            value = parse_number(meas.group("value"), "dot" if "." in meas.group("value") else "comma" if "," in meas.group("value") else "")
+            value = parse_number(meas.group("value"), hint)
             unit = meas.group("unit")
             if unit.lower() == "°c":
                 unit = "°C"
@@ -113,7 +130,7 @@ def parse_report_text(text: str, source: str) -> list[dict]:
         text,
         re.I | re.S,
     )
-    if change:
+    if change and re.search(r"glycol|setpoint", text[max(0, change.start() - 80):change.end()], re.I):
         when = parse_date(change.group(1), order)
         old, new = change.group(2), change.group(3)
         facts.append(fact(
@@ -124,7 +141,9 @@ def parse_report_text(text: str, source: str) -> list[dict]:
             "maintenance.glycol.supply_setpoint_c", new, "°C", when, "", "verified",
             source, "setpoint change", who, stated, authority="report",
         ))
-    if re.search(r"one third|a third", text, re.I) and re.search(r"report", text, re.I):
+    third = re.search(r"one third|a third", text, re.I)
+    third_window = text[max(0, third.start() - 80):third.end() + 80] if third else ""
+    if third and re.search(r"cooling|saving|energy", third_window, re.I):
         named = parse_month_name(text)
         start, end = ("", "")
         if named and "september" in text.lower():
@@ -145,14 +164,18 @@ def parse_report_text(text: str, source: str) -> list[dict]:
     if cited:
         period = parse_month_name(f"{cited.group(1)} {cited.group(2)}")
         assert period
-        amount = parse_number(cited.group(3), "dot")
+        amount = parse_number(cited.group(3), hint)
         facts.append(fact(
-            "elec.total_kwh", num_str(amount), "kWh", period[0], period[1], "verified",
-            source, "energy notes", who, stated, authority="report",
+            "elec.total_kwh", num_str(amount), "kWh", period[0], period[1], "unverified",
+            source, "energy notes", who, stated, authority="citation",
         ))
     for raw_line in text.splitlines():
         line = re.sub(r"\s+", " ", raw_line).strip()
-        if re.search(r"\btimer\b", line, re.I) and re.search(r"\boff\b", line, re.I):
+        if (
+            re.search(r"hot[\s-]?water|\btank\b|\bsunday\b", line, re.I)
+            and re.search(r"\btimer\b", line, re.I)
+            and re.search(r"\boff\b", line, re.I)
+        ):
             if WO_LINE.match(line):
                 continue
             facts.append(fact(

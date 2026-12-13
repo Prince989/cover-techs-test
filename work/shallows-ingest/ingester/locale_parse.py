@@ -131,7 +131,7 @@ def parse_number(token: str, hint: str = "") -> Decimal:
     after a single comma is refused unless a sibling shows the decimal mark.
     """
     text = token.strip().replace(" ", "").replace("\u00a0", "")
-    text = text.replace("−", "-")
+    text = text.replace("−", "-").replace("–", "-")
     sign = ""
     if text.startswith(("+", "-")):
         sign, text = text[0], text[1:]
@@ -145,7 +145,7 @@ def parse_number(token: str, hint: str = "") -> Decimal:
 
     if re.fullmatch(r"\d+", text):
         number = _dec(text)
-    elif re.fullmatch(r"\d+\.\d+", text):
+    elif re.fullmatch(r"\d+\.\d{1,2}", text) or re.fullmatch(r"\d+\.\d{4,}", text):
         number = _dec(text)
     elif re.fullmatch(r"\d+,\d{1,2}", text):
         number = _dec(text.replace(",", "."))

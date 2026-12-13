@@ -142,6 +142,11 @@ def parse_bill_text(text: str, source: str, place_prefix: str = "bill") -> list[
         issuer = re.sub(r"\s+", " ", head.group(1)).title()
     meter = re.search(r"meter:\s*([A-Z0-9-]+)", flat, re.I)
     account = re.search(r"account number:\s*([A-Z0-9-]+)", flat, re.I)
+    bill_no = re.search(
+        r"\bbill\s*(?:number|no\.?|#)\s*[:#]?\s*([A-Z0-9]+(?:-[A-Z0-9]+)+)",
+        flat,
+        re.I,
+    )
 
     registers = {}
     for kind in ("day", "night"):
@@ -189,7 +194,7 @@ def parse_bill_text(text: str, source: str, place_prefix: str = "bill") -> list[
     night_q, _, night_rate, night_amt = charge(r"night energy")
     stand_q, _, stand_rate, stand_amt = charge(r"standing charge")
     dem_q, _, dem_rate, dem_amt = charge(r"demand charge")
-    total_match = re.search(r"total due\s+\$?\s*([\d,]+(?:\.\d+)?)", flat, re.I)
+    total_match = re.search(r"total due\s+[$€£]?\s*([\d,]+(?:\.\d+)?)", flat, re.I)
     if not total_match:
         raise Refuse("missing total")
     total = amount(total_match.group(1))
@@ -213,16 +218,21 @@ def parse_bill_text(text: str, source: str, place_prefix: str = "bill") -> list[
 
     energy_estimated = registers["day"]["type"] == "E" or registers["night"]["type"] == "E"
     energy_status = "estimated" if energy_estimated else "verified"
+    demand_estimated = demand_type == "E"
+    demand_status = "estimated" if demand_estimated else "verified"
+    total_status = "estimated" if energy_estimated or demand_estimated else "verified"
     # A previous read printed on an estimated bill stays estimated until meter
     # continuity with an earlier actual close promotes it.
     previous_status = energy_status
     facts = []
+    meter_id = meter.group(1) if meter else ""
+    bill_id = bill_no.group(1) if bill_no else ""
 
     def add(name, value, unit, status, place, pstart=start, pend=end):
         facts.append(fact(
             name, num_str(value) if not isinstance(value, str) else value, unit,
             pstart, pend, status, source, f"{place_prefix}; {place}", issuer, stated,
-            authority="meter", meter=meter.group(1) if meter else "",
+            authority="meter", meter=meter_id, **{"bill": bill_id},
         ))
 
     if meter:
@@ -250,19 +260,19 @@ def parse_bill_text(text: str, source: str, place_prefix: str = "bill") -> list[
     add("elec.charge.night.amount_usd", night_amt, currency, energy_status, f"night energy amount; {money_place}")
     add("elec.charge.standing.quantity_day", stand_q, "day", "verified", "standing quantity")
     add("elec.charge.standing.amount_usd", stand_amt, currency, "verified", f"standing amount; {money_place}")
-    add("elec.charge.demand.quantity_kw", dem_q, "kW", "verified", "demand quantity")
-    add("elec.charge.demand.amount_usd", dem_amt, currency, "verified", f"demand amount; {money_place}")
+    add("elec.charge.demand.quantity_kw", dem_q, "kW", demand_status, "demand quantity")
+    add("elec.charge.demand.amount_usd", dem_amt, currency, demand_status, f"demand amount; {money_place}")
     add("elec.total_kwh", registers["day"]["delta"] + registers["night"]["delta"], "kWh", energy_status, "day plus night")
     facts.append(fact(
-        "elec.total_usd", num_str(total), currency, start, end, energy_status, source,
+        "elec.total_usd", num_str(total), currency, start, end, total_status, source,
         f"{place_prefix}; total due; {money_place}", issuer, stated, authority="meter",
-        meter=meter.group(1) if meter else "",
+        meter=meter_id, **{"bill": bill_id},
     ))
     if due:
         due_iso = parse_date(due.group(1), order)
         add("elec.due_date", due_iso, "", "verified", "payment line", due_iso, due_iso)
     if balance is not None:
-        add("elec.previous_balance_usd", balance, "USD", "verified", "previous balance")
+        add("elec.previous_balance_usd", balance, currency, "verified", "previous balance")
     return facts
 
 

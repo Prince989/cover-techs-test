@@ -34,7 +34,7 @@ def _pick(headers: list[str]) -> dict[str, str]:
                 chosen[role] = norms[name]
                 used.add(norms[name])
                 break
-    missing = [role for role in ("order", "material", "line", "date", "qty") if role not in chosen]
+    missing = [role for role in ("order", "material", "line", "date", "qty", "uom") if role not in chosen]
     if missing:
         raise Refuse("missing required columns: " + ", ".join(missing))
     return chosen
@@ -82,16 +82,21 @@ def parse_erp(path: Path) -> list[dict]:
             raise Refuse(f"empty data row {line_no}")
         posted = parse_date(row[indexes["date"]].strip(), order)
         qty = parse_number(row[indexes["qty"]].strip(), hint)
-        unit = "L"
-        if "uom" in indexes and row[indexes["uom"]].strip():
-            unit = row[indexes["uom"]].strip()
+        unit_raw = row[indexes["uom"]].strip()
+        if not unit_raw:
+            raise Refuse(f"empty unit on row {line_no}")
         who = row[indexes["who"]].strip() if "who" in indexes else ""
         order_id = row[indexes["order"]].strip()
         material = row[indexes["material"]].strip()
         line = row[indexes["line"]].strip()
         if not order_id or not material or not line:
             raise Refuse(f"blank key field on row {line_no}")
-        name = f"packing.batch_litres.{line}.{material}.{order_id}"
+        if unit_raw.lower() in {"l", "litre", "litres", "liter", "liters"}:
+            name = f"packing.batch_litres.{line}.{material}.{order_id}"
+            unit = "L"
+        else:
+            name = f"packing.batch_qty.{line}.{material}.{order_id}"
+            unit = unit_raw
         key = tuple(cell.strip() for cell in row)
         if key in seen:
             status = "duplicate"
@@ -101,7 +106,7 @@ def parse_erp(path: Path) -> list[dict]:
             status = "verified"
             place = f"row {line_no}"
         facts.append(fact(
-            name, num_str(qty), unit if unit.upper() in {"L", "LITRE", "LITRES", "LITER", "LITERS"} else unit,
+            name, num_str(qty), unit,
             posted, posted, status, source, place, who, posted,
             authority="erp",
         ))

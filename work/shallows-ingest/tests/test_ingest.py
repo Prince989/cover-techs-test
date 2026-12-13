@@ -173,7 +173,9 @@ def test_eur_price_list_and_inheritance(tmp_path: Path):
     price = next(row for row in got if row["fact"] == "packaging.price_usd.CAN-1")
     assert price["unit"].startswith("EUR")
     assert price["unit"].endswith("/1000")
-    assert price["status"] == "verified"
+    assert price["status"] == "unverified"
+    assert price["period_start"] == "2026-03-15"
+    assert price["period_end"] == "2027-03-16"
 
     both = Workbook()
     first = both.active
@@ -554,18 +556,18 @@ def test_data_folder_invariants():
 
     november = files.get("IMG_4502.jpg")
     assert november is not None
-    if november["status"] == "read":
-        nov_total = [
-            row for row in body
-            if row["fact"] == "elec.total_usd" and row["source_file"] == "IMG_4502.jpg"
-        ]
-        assert Decimal(nov_total[0]["value"]) == Decimal("54956.00")
-        assert nov_total[0]["status"] == "estimated"
-        previous = [
-            row["value"] for row in body
-            if row["source_file"] == "IMG_4502.jpg" and row["fact"].endswith("previous_kwh")
-        ]
-        assert "6404360" in previous and "1406759" in previous
+    assert november["status"] == "read", november["source_place"]
+    nov_total = [
+        row for row in body
+        if row["fact"] == "elec.total_usd" and row["source_file"] == "IMG_4502.jpg"
+    ]
+    assert Decimal(nov_total[0]["value"]) == Decimal("54956.00")
+    assert nov_total[0]["status"] == "estimated"
+    previous = [
+        row["value"] for row in body
+        if row["source_file"] == "IMG_4502.jpg" and row["fact"].endswith("previous_kwh")
+    ]
+    assert "6404360" in previous and "1406759" in previous
 
     prices = [row for row in body if row["fact"].startswith("packaging.price_usd.")]
     assert sum(1 for row in prices if row["status"] == "verified") == 13
@@ -579,3 +581,274 @@ def test_data_folder_invariants():
     assert any(row["value"] in {"2.5", "2.50"} and row["unit"].startswith("m3") for row in body)
     assert any(row["status"] == "superseded" and "60" in row["value"] for row in body)
     assert any("cover" in row["fact"] and row["status"] == "disputed" for row in body)
+
+
+def test_cross_file_duplicates_and_actual_supersedes_estimate(tmp_path: Path):
+    from ingester.parsers.bill_image import parse_bill_text
+    from ingester.reconcile import reconcile
+
+    folder = tmp_path / "erp"
+    folder.mkdir()
+    body = "Order;Material;Line;Date;Qty;UoM\nPO-1;SKU-1;A;15/03/2026;10,5;L\n"
+    write(folder / "a.csv", body)
+    write(folder / "b.csv", body)
+    out = tmp_path / "erp.csv"
+    assert run(folder, out) == 0
+    packing = [row for row in facts(out) if row["fact"].startswith("packing.")]
+    assert [row["status"] for row in packing] == ["verified", "duplicate"]
+
+    cases = tmp_path / "cases.csv"
+    write(cases, "Order;Material;Line;Date;Qty;UoM\nPO-9;SKU-9;B;15/03/2026;4;cases\n")
+    got = parse_erp(cases)
+    assert got[0]["fact"].startswith("packing.batch_qty.")
+    assert got[0]["unit"] == "cases"
+    missing = tmp_path / "nouom.csv"
+    write(missing, "Order;Material;Line;Date;Qty\nPO-1;SKU-1;A;15/03/2026;10,0\n")
+    with pytest.raises(Refuse, match="uom"):
+        parse_erp(missing)
+
+    actual = parse_bill_text(BILL, "actual.jpg")
+    estimated_text = "\n".join([
+        "NORTH GRID Electricity bill",
+        "Account number: 10-10-10",
+        "Meter: EL-1",
+        "Bill date: 05/11/2026",
+        "Billing period: 01/10/2026 to 31/10/2026 (31 days)",
+        "Day 1000 1600 kWh E",
+        "Night 200 500 kWh E",
+        "Maximum demand 10 kW R",
+        "Day energy 07:00-24:00 600 kWh $0.10/kWh $60.00",
+        "Night energy 00:00-07:00 300 kWh $0.05/kWh $15.00",
+        "Standing charge 31 days $1.00/day $31.00",
+        "Demand charge 10 kW $2.00/kW $20.00",
+        "Total due $126.00",
+        "Please pay by 26/11/2026. Previous balance $0.00.",
+    ])
+    estimated = parse_bill_text(estimated_text, "estimated.jpg")
+    reconcile(actual + estimated)
+    actual_total = next(row for row in actual if row["fact"] == "elec.total_usd")
+    estimated_total = next(row for row in estimated if row["fact"] == "elec.total_usd")
+    assert actual_total["status"] == "verified"
+    assert estimated_total["status"] == "superseded"
+
+    earlier = parse_bill_text(BILL, "a-bill.jpg")
+    later = parse_bill_text(BILL, "b-bill.jpg")
+    reconcile(earlier + later)
+    assert next(row for row in later if row["fact"] == "elec.total_usd")["status"] == "duplicate"
+    assert next(row for row in earlier if row["fact"] == "elec.total_usd")["status"] == "verified"
+
+
+def test_peer_period_night_and_zero_batches():
+    from ingester.reconcile import reconcile
+    from ingester.schema import fact
+
+    apart = [
+        fact("maintenance.filler.speed_state", "60%", "", "2026-11-02", "2026-11-02", "unverified", "a.txt", "one", authority="witness"),
+        fact("maintenance.filler.speed_state", "100%", "", "2026-11-20", "2026-11-20", "unverified", "b.txt", "two", authority="witness"),
+    ]
+    reconcile(apart)
+    assert {row["status"] for row in apart} == {"unverified"}
+
+    same_day = [
+        fact("maintenance.filler.speed_state", "60%", "", "2026-11-02", "2026-11-02", "verified", "scan.pdf", "wo", authority="report"),
+        fact("maintenance.filler.speed_state", "100%", "", "2026-11-02", "2026-11-02", "unverified", "chat.txt", "msg", authority="witness"),
+    ]
+    reconcile(same_day)
+    assert same_day[0]["status"] == "verified"
+    assert same_day[1]["status"] == "disputed"
+
+    quiet = [
+        fact("elec.night.delta_kwh", "1", "kWh", "2026-10-01", "2026-10-31", "verified", "bill.jpg", "n", authority="meter"),
+        fact("elec.total_kwh", "100000", "kWh", "2026-10-01", "2026-10-31", "verified", "bill.jpg", "t", authority="meter"),
+        fact("production.night_activity", "clean only", "", "2026-10-22", "", "unverified", "chat.txt", "c", authority="witness"),
+    ]
+    reconcile(quiet)
+    assert quiet[-1]["status"] == "unverified"
+    loud = [
+        fact("elec.night.delta_kwh", "20000", "kWh", "2026-10-01", "2026-10-31", "verified", "bill.jpg", "n", authority="meter"),
+        fact("elec.total_kwh", "100000", "kWh", "2026-10-01", "2026-10-31", "verified", "bill.jpg", "t", authority="meter"),
+        fact("production.night_activity", "clean only", "", "2026-10-22", "", "unverified", "chat.txt", "c", authority="witness"),
+    ]
+    reconcile(loud)
+    assert loud[-1]["status"] == "disputed"
+
+    empty = [
+        fact("elec.total_kwh", "10", "kWh", "", "", "unverified", "note.pdf", "n", authority="citation"),
+        fact("elec.total_kwh", "10", "kWh", "", "", "verified", "bill.jpg", "b", authority="meter"),
+    ]
+    reconcile(empty)
+    assert empty[0]["status"] == "unverified"
+    matched = [
+        fact("elec.total_kwh", "368659", "kWh", "2026-10-01", "2026-10-31", "unverified", "note.pdf", "n", authority="citation"),
+        fact("elec.total_kwh", "368659", "kWh", "2026-10-01", "2026-10-31", "verified", "bill.jpg", "b", authority="meter"),
+    ]
+    reconcile(matched)
+    assert matched[0]["status"] == "verified"
+
+    outside = [
+        fact("packing.batch_litres.B.SKU.PO-1", "10", "L", "2026-11-02", "2026-11-02", "verified", "erp.csv", "r", authority="erp"),
+        fact("packing.batch_litres.B.SKU.PO-2", "12", "L", "2026-11-27", "2026-11-27", "verified", "erp.csv", "r2", authority="erp"),
+        fact("production.batches", "4", "batch", "2026-10-08", "2026-10-08", "unverified", "chat.txt", "old", authority="witness", line="B"),
+        fact("production.batches", "2", "batch", "2026-11-03", "2026-11-03", "unverified", "chat.txt", "zero", authority="witness", line="A"),
+    ]
+    reconcile(outside)
+    assert outside[2]["status"] == "unverified"
+    assert outside[3]["status"] == "disputed"
+
+
+def test_demand_estimate_unsigned_sheet_and_ambiguous_decimal(tmp_path: Path):
+    from ingester.locale_parse import column_hint
+    from ingester.parsers.bill_image import parse_bill_text
+    from ingester.parsers.price_xlsx import parse_workbook
+
+    demanded = parse_bill_text(BILL.replace("10 kW R", "10 kW E"), "demand.jpg")
+    by_name = {row["fact"]: row for row in demanded}
+    assert by_name["elec.charge.demand.quantity_kw"]["status"] == "estimated"
+    assert by_name["elec.charge.demand.amount_usd"]["status"] == "estimated"
+    assert by_name["elec.total_usd"]["status"] == "estimated"
+    assert by_name["elec.charge.day.amount_usd"]["status"] == "verified"
+
+    euro = parse_bill_text(BILL.replace("$", "€"), "euro.jpg")
+    balance = next(row for row in euro if row["fact"] == "elec.previous_balance_usd")
+    assert balance["unit"] == "EUR"
+
+    book = Workbook()
+    sheet = book.active
+    sheet.title = "Update"
+    sheet["A1"] = "Prices in USD. Use these prices from now on and ignore the earlier list. From 1 December 2026."
+    sheet["A2"] = "Code"
+    sheet["B2"] = "Unit"
+    sheet["C2"] = "Price"
+    sheet["A3"] = "CAN-1"
+    sheet["B3"] = "per 1,000"
+    sheet["C3"] = 11
+    path = tmp_path / "update.xlsx"
+    book.save(path)
+    got = parse_workbook(path)
+    price = next(row for row in got if row["fact"].endswith("CAN-1"))
+    assert price["status"] == "disputed"
+
+    plain = Workbook()
+    bare = plain.active
+    bare["A1"] = "Prices in USD. Signed A. Example. A signature date of 13/11/2026 is not the validity."
+    bare["A2"] = "Agreement valid 01/04/2026 to 31/03/2027."
+    bare["A3"] = "Code"
+    bare["B3"] = "Unit"
+    bare["C3"] = "Price"
+    bare.merge_cells("B4:B5")
+    bare["A4"] = "CAN-1"
+    bare["B4"] = "per 1,000"
+    bare["C4"] = 22.6
+    bare["A5"] = "CAN-2"
+    bare["C5"] = 3
+    signed_path = tmp_path / "signed.xlsx"
+    plain.save(signed_path)
+    signed_rows = parse_workbook(signed_path)
+    statuses = {row["fact"]: row["status"] for row in signed_rows if row["fact"].startswith("packaging.price")}
+    assert statuses["packaging.price_usd.CAN-1"] == "verified"
+    assert statuses["packaging.price_usd.CAN-2"] == "verified"
+    assert signed_rows[0]["period_start"] == "2026-04-01" or any(
+        row["period_start"] == "2026-04-01" and row["period_end"] == "2027-03-31" for row in signed_rows
+    )
+
+    with pytest.raises(Refuse, match="ambiguous"):
+        parse_number("1.250")
+    with pytest.raises(Refuse, match="ambiguous"):
+        parse_number("368.659")
+    assert column_hint(["1.250"]) == ""
+    assert column_hint(["96.40", "1.250"]) == "dot"
+    assert parse_number("1.250", "dot") == Decimal("1.250")
+    assert parse_number("96.40") == Decimal("96.40")
+
+
+def test_report_context_and_chat_guards(tmp_path: Path):
+    from ingester.parsers.report_pdf import parse_report_text
+
+    text = "\n".join([
+        "Maintenance report",
+        "Report date: 15/02/2026",
+        "1. Work orders this month",
+        "WO-100 15/02/2026 Filler stopped after a jam at 60% Closed 16/02/2026",
+        "WO-101 15/02/2026 Filler A and B valves speed 60% Closed 16/02/2026",
+        "Glycol setpoint on 20/07/2026 from −2.0 c to −1.0 c",
+        "One third of the pallets were moved after the jam.",
+        "Hot water tank timer set to off on Sunday.",
+        "Compressor timer off at 14:00.",
+    ])
+    got = parse_report_text(text, "report.pdf")
+    fillers = [row for row in got if row["fact"] == "maintenance.filler.speed_state"]
+    assert len(fillers) == 1
+    assert "A and B" in fillers[0]["value"]
+    glycol = [row for row in got if row["fact"] == "maintenance.glycol.supply_setpoint_c"]
+    assert {Decimal(row["value"]) for row in glycol} == {Decimal("-2"), Decimal("-1")}
+    assert any(Decimal(row["value"]) == Decimal("-2") and row["status"] == "superseded" for row in glycol)
+    assert not any(row["fact"] == "energy.cooling.cited_saving" for row in got)
+    timers = [row for row in got if row["fact"] == "maintenance.hot_water.sunday_timer"]
+    assert len(timers) == 1 and timers[0]["value"] == "off"
+
+    ambiguous = "\n".join([
+        "Maintenance report",
+        "1. Work orders",
+        "WO-100 15/02/2026 Pump Closed 16/02/2026",
+        "Flow 1.250 m3/h",
+    ])
+    with pytest.raises(Refuse, match="ambiguous"):
+        parse_report_text(ambiguous, "ambig.pdf")
+
+    path = tmp_path / "chat.txt"
+    write(path, "\n".join([
+        "Plant chat",
+        "13/10/2026, 08:00 - Ada North: We may finish early. The September gas bill is missing and I cannot find it.",
+        "12/10/2026, 09:00 - Imre Kader: The hot-water tank isn't heating.",
+        "25/11/2026, 11:15 - Nell Okafor: Line B on PET only this week. Line A mostly idle.",
+        "25/11/2026, 12:00 - Nell Okafor: Line A is not idle.",
+        "02/11/2026, 09:00 - Nell Okafor: Added 2 pallets to the cage.",
+        "30/10/2026, 16:06 - Nell Okafor added Kasia Morel",
+        "14/10/2026, 08:00 - Bea West: Two weeks of coverage on glass.",
+        "09/11/2026, 07:20 - Imre Kader: The office was 4.8 degrees.",
+        "09/11/2026, 07:21 - Imre Kader: Cold store at 4.8 degrees.",
+    ]) + "\n")
+    rows = parse_chat(path)
+    gas = next(row for row in rows if row["fact"] == "energy.gas.missing_bill")
+    assert gas["period_start"] == "2026-09-01"
+    timer = next(row for row in rows if row["fact"] == "maintenance.hot_water.sunday_timer")
+    assert timer["value"] == "off"
+    idle = [row for row in rows if row["fact"] == "production.line_state"]
+    assert len(idle) == 1 and idle[0]["_line"] == "A"
+    assert not any(row["fact"].startswith("staffing") and "pallets" in row["value"].lower() for row in rows)
+    assert any(row["fact"] == "staffing.participant.added" for row in rows)
+    assert not any(row["fact"] == "planning.cover_weeks" for row in rows)
+    cold = [row for row in rows if row["fact"] == "maintenance.cold_store.reading"]
+    assert len(cold) == 1
+
+
+def test_two_rate_is_not_a_work_order(tmp_path: Path):
+    pymupdf = pytest.importorskip("pymupdf")
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "Electricity bill\nTotal due $10\n100 kWh\nmeasurements\ntwo-rate tariff\n")
+    folder = tmp_path / "docs"
+    folder.mkdir()
+    doc.save(folder / "note.pdf")
+    doc.close()
+    out = tmp_path / "out.csv"
+    assert run(folder, out) == 0
+    summary = summaries(out)[0]
+    assert summary["status"] == "refused"
+    assert "wo-" not in summary["source_place"]
+
+
+def test_cached_ingest_matches_full_run(tmp_path: Path):
+    from ingester.pipeline import run_cached
+
+    folder = tmp_path / "in"
+    folder.mkdir()
+    write(folder / "m.csv", "Order;Material;Line;Date;Qty;UoM\nPO-1;SKU-1;A;15/03/2026;19896,0;L\n")
+    full = tmp_path / "full.csv"
+    cached = tmp_path / "cached.csv"
+    again = tmp_path / "again.csv"
+    assert run(folder, full) == 0
+    cache = tmp_path / "cache"
+    assert run_cached(folder, cached, cache) == 0
+    assert run_cached(folder, again, cache) == 0
+    assert full.read_bytes() == cached.read_bytes() == again.read_bytes()

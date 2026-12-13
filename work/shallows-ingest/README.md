@@ -25,9 +25,9 @@ OCR tests run when `tesseract` is on `PATH`. The end-to-end test reads `DATA_DIR
 ## Docker
 
 ```bash
-docker build -t shallows-ingest .
-docker run --rm --network none --entrypoint python -e DATA_DIR=/data -v /path/to/data:/data:ro shallows-ingest -m pytest -v
-docker run --rm --network none -v /path/to/data:/data:ro -v /path/to/out:/out shallows-ingest /data /out/shallows-out.csv
+docker build -t lumera-shallows-ingest .
+docker run --rm --network none --entrypoint python -e DATA_DIR=/data -v /path/to/data:/data:ro lumera-shallows-ingest -m pytest -v
+docker run --rm --network none -v /path/to/data:/data:ro -v /path/to/out:/out lumera-shallows-ingest /data /out/shallows-out.csv
 ```
 
 `apt.txt` is the system package list. `requirements.txt` is the Python package list.

@@ -70,9 +70,10 @@ def parse_chat(path: Path) -> list[dict]:
             )
             made.append(row)
 
-        if body.lower().endswith(" left") and not message["speaker"]:
+        system = not message["speaker"]
+        if system and body.lower().endswith(" left"):
             add("staffing.participant.left", body[:-5].strip(), "", "verified", message["when"], message["when"])
-        elif body.lower().startswith("added ") or " added " in body.lower() and not message["speaker"]:
+        elif system and re.search(r"\badded\b", low) and not re.search(r"\badded\s+\d+\b", low):
             add("staffing.participant.added", body, "", "verified", message["when"], message["when"])
 
         money_match = re.search(r"\$\s*[\d,]+(?:\.\d+)?", body)
@@ -82,25 +83,25 @@ def parse_chat(path: Path) -> list[dict]:
                 money_value = num_str(parse_money_token(money_match.group(0)))
             except Refuse:
                 money_value = None
-        if money_value and re.search(r"\byear\b", low):
+        if money_value and re.search(r"\byear\b", low) and re.search(r"energy|electricity|\bbill", low):
             add("energy.annual_cost", money_value, "USD", "estimated", "", "", topic="annual_cost")
             made[-1]["period_start"] = ""
             made[-1]["period_end"] = ""
-        elif money_value and re.search(r"electricity", low):
-            period = _month_in(body, int(message["when"][:4]))
+        elif money_value and re.search(r"electricity|\bbill\b", low):
+            period = _month_in(body, int(message["when"][:4]), anchor=max(low.find("electricity"), low.find("bill")))
             add(
                 "elec.total_usd", money_value, "USD",
                 "unverified", period[0] if period else message["when"], period[1] if period else message["when"],
             )
 
-        if re.search(r"\b(\d+(?:\.\d+)?)\s*%\s+of\b", low):
+        if re.search(r"\b(\d+(?:\.\d+)?)\s*%\s+of\b", low) and re.search(r"energy|cost", low):
             percent = re.search(r"(\d+(?:\.\d+)?)\s*%", body).group(1)
             add("energy.share_of_costs", percent, "%", "unverified", "", "")
             made[-1]["period_start"] = ""
             made[-1]["period_end"] = ""
 
         if re.search(r"cannot find|can't find", low) and "gas" in low:
-            period = _month_in(body, int(message["when"][:4]))
+            period = _month_in(body, int(message["when"][:4]), anchor=low.find("gas"))
             add(
                 "energy.gas.missing_bill", "unknown", "USD", "incomplete",
                 period[0] if period else "", period[1] if period else "",
@@ -116,7 +117,7 @@ def parse_chat(path: Path) -> list[dict]:
             add("maintenance.hot_water.reading", tank.group(1), "", "incomplete", message["when"], message["when"])
 
         degrees = re.search(r"(\d+(?:\.\d+)?)\s+degrees\b", low)
-        if degrees and not re.search(r"celsius|fahrenheit|°\s*[cf]", low):
+        if degrees and re.search(r"cold[\s-]*store", low) and not re.search(r"celsius|fahrenheit|°\s*[cf]", low):
             add("maintenance.cold_store.reading", degrees.group(1), "", "incomplete", message["when"], message["when"])
 
         if re.search(r"changeover", low):
@@ -130,12 +131,12 @@ def parse_chat(path: Path) -> list[dict]:
             if stamp - earlier <= timedelta(minutes=30):
                 add("production.changeover.minutes", "disagrees", "", "unverified", message["when"], message["when"], topic="changeover")
 
-        cover = re.search(r"(one|two|three|four|\d+)\s+weeks?\s+of\s+cover", low)
+        cover = re.search(r"(one|two|three|four|\d+)\s+weeks?\s+of\s+cover\b", low)
         if cover:
             words = {"one": "1", "two": "2", "three": "3", "four": "4"}
             add("planning.cover_weeks", words.get(cover.group(1), cover.group(1)), "week", "unverified", message["when"], "", topic="cover")
             made[-1]["period_end"] = ""
-        if re.search(r"no cover", low):
+        if re.search(r"\bno\s+cover\b", low):
             add("planning.cover_weeks", "none", "", "unverified", message["when"], "", topic="cover")
             made[-1]["period_end"] = ""
 
@@ -161,8 +162,12 @@ def parse_chat(path: Path) -> list[dict]:
                 when_day, when_day, topic="batches", line=line,
             )
 
-        if re.search(r"\bidle\b", low):
-            line_match = re.search(r"line\s+([A-Z])\b", body, re.I)
+        if re.search(r"\bidle\b", low) and not re.search(r"\b(?:not|never)\s+idle\b|n't\s+idle\b", low):
+            clause = next(
+                (part for part in re.split(r"[.;]", body) if re.search(r"\bidle\b", part, re.I)),
+                body,
+            )
+            line_match = re.search(r"line\s+([A-Z])\b", clause, re.I)
             start, end = _week(message["when"])
             add(
                 "production.line_state", "idle", "", "unverified", start, end,
@@ -216,8 +221,9 @@ def _sunday_timer_value(low: str) -> str | None:
     """
     if not re.search(r"hot[\s-]?water|\btank\b|\bsunday\b", low):
         return None
+    negation = r"(?:n't\b|\b(?:no|not|without)\b)"
     without_negation = re.sub(
-        r"\b(?:no|not|n't|without)\b(?:\s+\w+){0,3}\s+heating\b",
+        rf"{negation}(?:\s+\w+){{0,3}}\s+heating\b",
         " ",
         low,
     )
@@ -225,7 +231,7 @@ def _sunday_timer_value(low: str) -> str | None:
         return "heating"
     if re.search(r"\b(?:set to off|switched off|turned off)\b|\boff\b", low):
         return "off"
-    if re.search(r"\b(?:no|not|n't|without)\b(?:\s+\w+){0,3}\s+heating\b", low):
+    if re.search(rf"{negation}(?:\s+\w+){{0,3}}\s+heating\b", low):
         return "off"
     return None
 
@@ -252,15 +258,26 @@ def _week(day: str) -> tuple[str, str]:
     return start.isoformat(), end.isoformat()
 
 
-def _month_in(body: str, fallback_year: int | None = None) -> tuple[str, str] | None:
+def _month_in(body: str, fallback_year: int | None = None, anchor: int | None = None) -> tuple[str, str] | None:
     from calendar import monthrange
 
+    found: list[tuple[int, int, int]] = []
     for name, number in MONTHS.items():
-        if re.search(rf"\b{name}\b", body, re.I):
+        if name == "may":
+            pattern = r"(?:\d{1,2}\s+may\b|(?:in|of|for|during)\s+may\b|\bmay\s+20\d{2}\b)"
+        else:
+            pattern = rf"\b{name}\b"
+        for match in re.finditer(pattern, body, re.I):
             year = re.search(r"\b(20\d{2})\b", body)
             yr = int(year.group(1)) if year else fallback_year
             if not yr:
                 continue
-            last = monthrange(yr, number)[1]
-            return f"{yr:04d}-{number:02d}-01", f"{yr:04d}-{number:02d}-{last:02d}"
-    return None
+            found.append((match.start(), number, yr))
+    if not found:
+        return None
+    if anchor is None or anchor < 0:
+        _start, number, yr = found[0]
+    else:
+        _start, number, yr = min(found, key=lambda item: abs(item[0] - anchor))
+    last = monthrange(yr, number)[1]
+    return f"{yr:04d}-{number:02d}-01", f"{yr:04d}-{number:02d}-{last:02d}"

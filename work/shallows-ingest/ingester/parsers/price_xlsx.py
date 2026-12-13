@@ -8,7 +8,15 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from ingester.locale_parse import excel_number, num_str, order_for_texts, parse_date, parse_month_name, parse_number
+from ingester.locale_parse import (
+    column_hint,
+    excel_number,
+    num_str,
+    order_for_texts,
+    parse_date,
+    parse_month_name,
+    parse_number,
+)
 from ingester.schema import Refuse, fact
 
 CODE = re.compile(r"^[A-Z0-9]+(?:-[A-Z0-9]+)+$")
@@ -128,38 +136,39 @@ def _cell(ws, row: int, col: int, merges: dict) -> tuple[object, str]:
     return cell.value, cell.coordinate
 
 
-def _price_value(value, place: str):
+def _price_value(value, place: str, hint: str):
     if value is None:
         raise Refuse(f"missing price at {place}")
     if isinstance(value, str):
         if value.startswith("="):
             raise Refuse(f"uncached formula at {place}")
-        return parse_number(value.replace("$", "").replace("€", "").replace("£", ""), "dot" if "." in value else "")
+        return parse_number(value.replace("$", "").replace("€", "").replace("£", ""), hint)
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise Refuse(f"unreadable price at {place}")
     return excel_number(value)
 
 
 def _periods(text: str, override: bool) -> tuple[str, str]:
-    if override:
-        named = parse_month_name(text)
-        if named and re.search(r"\bfrom\b", text, re.I):
-            return named[0], ""
-        return "", ""
-    try:
-        order = order_for_texts([text])
-    except Refuse:
-        return "", ""
-    dates = re.findall(r"\b\d{1,2}[./-]\d{1,2}[./-]\d{4}\b", text)
-    parsed = []
-    for token in dates:
+    ranged = re.search(
+        r"(?:valid|effective|in force)\s+"
+        r"(\d{1,2}[./-]\d{1,2}[./-]\d{4})\s+(?:to|through|until)\s+"
+        r"(\d{1,2}[./-]\d{1,2}[./-]\d{4})",
+        text,
+        re.I,
+    )
+    if ranged:
         try:
-            parsed.append(parse_date(token, order))
+            order = order_for_texts([ranged.group(1), ranged.group(2)])
         except Refuse:
-            continue
-    if len(parsed) >= 2:
-        parsed.sort()
-        return parsed[0], parsed[-1]
+            order = "NONE"
+        if order in {"DMY", "MDY"}:
+            return parse_date(ranged.group(1), order), parse_date(ranged.group(2), order)
+    if re.search(r"\bfrom\b", text, re.I):
+        named = parse_month_name(text)
+        if named:
+            return named[0], ""
+    if override:
+        return "", ""
     return "", ""
 
 
@@ -237,7 +246,24 @@ def parse_workbook(path: Path) -> list[dict]:
         priced = True
         header_row, mapping = located
         merges = _merge_lookup(ws)
-        moq_hint = "dot" if _dot_decimal_column(ws, header_row, mapping["price"], merges) else ""
+        price_tokens: list[str] = []
+        for token_row in range(header_row + 1, (ws.max_row or header_row) + 1):
+            token_value, _token_place = _cell(ws, token_row, mapping["price"], merges)
+            if isinstance(token_value, str) and token_value.strip() and not token_value.startswith("="):
+                price_tokens.append(token_value.replace("$", "").replace("€", "").replace("£", ""))
+        moq_hint = column_hint(price_tokens)
+        if not moq_hint and _dot_decimal_column(ws, header_row, mapping["price"], merges):
+            moq_hint = "dot"
+        is_signed = _signed(text)
+        if override:
+            status = "disputed"
+            authority = "proposed"
+        elif is_signed:
+            status = "verified"
+            authority = "contract"
+        else:
+            status = "unverified"
+            authority = "witness"
         dollar = "$" in text or any(
             isinstance(ws.cell(r, mapping["price"] + 1).value, str) and "$" in str(ws.cell(r, mapping["price"] + 1).value)
             for r in range(header_row + 1, header_row + 40)
@@ -248,8 +274,6 @@ def parse_workbook(path: Path) -> list[dict]:
             dollar = True
         code, note = _currency_for_sheet(text, workbook_codes, dollar)
         start, end = _periods(text, override)
-        status = "disputed" if override else "verified"
-        authority = "proposed" if override else "contract"
         who = ""
         signed = re.search(r"Signed[^\n]*", text, re.I)
         if signed:
@@ -259,12 +283,13 @@ def parse_workbook(path: Path) -> list[dict]:
             if not isinstance(raw_code, str) or not CODE.fullmatch(raw_code.strip()):
                 continue
             sku = raw_code.strip()
-            basis_cell = ws.cell(row, mapping["unit"] + 1).value
-            if not isinstance(basis_cell, str) or not basis_cell.strip():
+            basis_value, _basis_place = _cell(ws, row, mapping["unit"], merges)
+            if not isinstance(basis_value, str) or not str(basis_value).strip():
                 raise Refuse(f"missing price basis for {sku}")
+            basis_cell = str(basis_value)
             unit = _basis_unit(basis_cell, code)
             value, place = _cell(ws, row, mapping["price"], merges)
-            amount = _price_value(value, f"{ws.title}!{place}")
+            amount = _price_value(value, f"{ws.title}!{place}", moq_hint)
             where = f"{ws.title}!{place}"
             if note:
                 where = f"{where}; {note}"
@@ -288,16 +313,16 @@ def parse_workbook(path: Path) -> list[dict]:
                 if moq is not None:
                     facts.append(fact(
                         f"packaging.moq.{sku}", num_str(moq), moq_unit, start, end,
-                        "verified", source, f"{ws.title}!{moq_place}",
-                        who, stated, authority="contract",
+                        status, source, f"{ws.title}!{moq_place}",
+                        who, stated, authority=authority,
                     ))
             if "lead" in mapping and not override:
-                lead = ws.cell(row, mapping["lead"] + 1).value
-                if isinstance(lead, (int, float)) and not isinstance(lead, bool):
+                lead_value, lead_place = _cell(ws, row, mapping["lead"], merges)
+                if isinstance(lead_value, (int, float)) and not isinstance(lead_value, bool):
                     facts.append(fact(
-                        f"packaging.lead_time_days.{sku}", str(int(lead)), "day", start, end,
-                        "verified", source, f"{ws.title}!{ws.cell(row, mapping['lead'] + 1).coordinate}",
-                        who, stated, authority="contract",
+                        f"packaging.lead_time_days.{sku}", str(int(lead_value)), "day", start, end,
+                        status, source, f"{ws.title}!{lead_place}",
+                        who, stated, authority=authority,
                     ))
         if not any(item["fact"].startswith("packaging.price_usd.") and item["source_place"].startswith(ws.title + "!") for item in facts):
             raise Refuse("unknown layout")
