@@ -1,0 +1,13 @@
+# How I used AI
+
+I started by running small read-only Python scripts on the six files in `data/` to get the real numbers before writing anything. That gave me the packing total (1,521,652.0 L verified plus 5 duplicate rows of 59,663.5 L), meter continuity between October and November, the merged `D9:D10` cell in Halvorsen, and the harder files like the 90°-rotated November photo and the 0-character scanned PDF. Checking the draft spec against the actual files first saved a lot of rework.
+
+Then I worked with the coding agent stage by stage, from Shore through Open sea. I gave it narrow specs each time and checked every CSV, PDF render, and test output myself. Pretty early on I dropped the draft spec's "newest file wins" rule and moved to an append-only 10-column store with 7 statuses and a fail-closed `refused` state, because newer files here are often estimated, unsigned, or in different units. Deterministic code owns the parsing, OCR, math checks, and reconciliation, while any LLM stays limited to suggesting `unverified` chat facts and phrasing answers behind a gate.
+
+A few real bugs came up across the depths that needed fixing:
+- One early pass marked November's carried-over October meter readings (`6,404,360` and `1,406,759`) as `estimated` and wrote bare `USD` on Halvorsen per-1000 prices, so I fixed both and locked them in `shore-qa.py`.
+- Tesseract misread the rotated night `E` flag as `l=`, which I fixed with generic preprocessing and cropped cell re-OCR instead of refusing the bill. Later I also caught a stale `15/15` test count on `deep-design.pdf` after adding test #16.
+- The Depth 4 weekly replay exposed two regex bugs in `chat_txt.py`: Imre's "No more heating" got tagged as `heating`, and Ravi's Saturday compressor timer got misread as the Sunday hot-water tank timer.
+- Near the end, a separate read-only audit with Claude (`chat-02-claude-audit.md`) caught unseen-data bugs I had missed—`_signed()` was never called in `price_xlsx.py`, `reconcile.py` missed cross-file duplicates and period checks on peer disputes, Nell's idle message checked the wrong line, and incremental replay skipped cross-file reconciliation. Fixing those took the offline test suite from 16 to 22 tests.
+
+All four depths ended up verified offline in an Ubuntu 24.04 / Python 3.12 container with `--network none`: 50/50 Shore QA, 22/22 pytest (0 warnings), 8/8 query-gate checks, and a 9-week replay whose incremental runs match the full run byte for byte (279 facts, 250/279 = 89.6% exact vs Shore, 44,545 bytes). Stage 2 LLM extraction for the 66 missed chat claims and Stage 4 answer phrasing stayed undeployed under the offline constraint and are documented in `hand-over/README.md`.

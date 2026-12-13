@@ -4,7 +4,7 @@ The ingest program lives in `work/shallows-ingest/`. It was run in a clean `ubun
 
 ## What the tests check
 
-`python -m pytest -v` inside image `lumera-shallows-ingest`: **15 passed**, and no warnings.
+`python -m pytest -v` inside image `lumera-shallows-ingest`: **22 passed**, and no warnings.
 
 - Numbers: `19896,0` and `12,45` are decimal commas with no need for a dot somewhere else in the column. `19,896.50` is US and `19.896,50` is European. A bare `19,896` is refused. A column may contain both `19878.0` and `9937,5`, because each of those shapes is unambiguous on its own.
 - ERP: an all-European semicolon file (`19896,0`, `9937,5`, dates `15/03/2026`) and a US comma file (`03/15/2026`, `03/21/2026`). Slash order comes only from a part above 12. If every slash date has both parts at most 12, or the two sides disagree, the file is refused. Exact duplicate rows are kept and marked `duplicate`.
@@ -12,7 +12,7 @@ The ingest program lives in `work/shallows-ingest/`. It was run in a clean `ubun
 - Bills, from text: a balancing bill with a bare `$` becomes USD and the inference is written in `source_place`. Read type `X`, a glued garbage token, and a total that does not add up all refuse the bill. The source does not rewrite one token into another.
 - A bill drawn in DejaVu, rotated 90 degrees, and read back with Tesseract, including the auto-rotate, deskew, contrast, and upscale pass.
 - A PDF that already has a text layer, so Tesseract is not required for that file.
-- Chat: a self-correction within half an hour becomes `superseded`, "two weeks of cover" versus "no cover" is kept for the dispute pass, and "tank at 84" stays unitless and `incomplete`. An empty file and a `.txt` that is not a timestamped chat are refused.
+- Chat: a self-correction within half an hour becomes `superseded`, "two weeks of cover" versus "no cover" is kept for the dispute pass, and "tank at 84" stays unitless and `incomplete`. "No more heating" with "set to off" is the Sunday timer `off`, and a Saturday compressor timer is not that fact. An empty file and a `.txt` that is not a timestamped chat are refused.
 - Folder behaviour: `.bin`, `.docx`, a corrupt JPEG, and a non-chat `.txt` each get a `fact=file` row with `status=refused` and no fact rows. An empty folder writes the header only. Running twice, and writing the same files in the other order, produces the same bytes. Renaming the file changes `source_file` and leaves the packing fact itself the same.
 - The `data/` folder, when `DATA_DIR` points at it: 107 verified packing rows sum to `1521652.0` L, five duplicates sum to `59663.5` L, October `elec.total_usd` is `56238.89` verified, November is `54956` estimated with previous reads `6404360` and `1406759` verified, Halvorsen has 13 verified and 13 disputed prices, `END-202-T` is `22.60` from merged `D9:D10`, the "ignore the earlier list" sentence is disputed and the signed prices are still there, the scan has `WO-2611-01` and an RO reading of `2.5` m3/h, and the chat has a superseded 60% filler line and a disputed cover fact.
 
@@ -49,10 +49,10 @@ A refused file has `value` 0 and contributes no fact rows. A chat that parses bu
 | `IMG_4471.jpg` | 35 | 28 | 28 | 0 | 7 |
 | `IMG_4502.jpg` | 35 | 28 | 28 | 0 | 7 |
 | `scan_20261130_0912.pdf` | 47 | 31 | 19 | 4 | 24 |
-| `shift-leads-group-chat.txt` | 81 | 28 | 12 | 4 | 65 |
-| **Total** | **396** | **280** | **252** | **8** | **136** |
+| `shift-leads-group-chat.txt` | 81 | 27 | 10 | 5 | 66 |
+| **Total** | **396** | **279** | **250** | **9** | **137** |
 
-A Shore row is exact when an ingest row matches the fact, the numeric value, the unit, both period columns, the status, and the file. A row differs when the same file has that fact and the same period start or the same value, but another of those fields does not match. The other 136 Shore rows have no such partner. Ingest also has 20 rows Shore does not.
+A Shore row is exact when an ingest row matches the fact, the numeric value, the unit, both period columns, the status, and the file. A row differs when the same file has that fact and the same period start or the same value, but another of those fields does not match. The other 137 Shore rows have no such partner. Ingest also has 20 rows Shore does not.
 
 `IMG_4502.jpg` was **read**, not refused. After the page is rotated by word confidence, deskewed, converted to grayscale, contrast-stretched, and upscaled, both read types are `E` and the demand type is `R`. The night letter is the character Tesseract returned. There is no substitution of `l=` into `E`. The previous day and night registers match October's verified closings, so they are `verified`. The November total is `54956` USD, `estimated`, because the reads are estimates. `$` is recorded as USD in `source_place` because the file names no other currency. October's `$56,238.89` is `verified` the same way.
 
@@ -62,7 +62,7 @@ On the price workbook, all 13 signed prices and all 13 December prices match, in
 
 ## Limitations
 
-Chat is a set of patterns, not a reading of the prose. 12 of the 81 Shore chat rows match on the strict key. The run does keep the correction (filler A at 60% `superseded`), the cover disagreement (`disputed` on both sides), the unitless tank reading (`incomplete`), the missing gas bill, the batch counts that disagree with the packing export, and the idle-line claim that the export contradicts. Most of the rest of the conversation is skipped because the sentence is not one of those patterns. A lone `$600,000` is the same ambiguous thousands shape as `19,896`, so that annual estimate is not stored.
+Chat is a set of patterns, not a reading of the prose. 10 of the 81 Shore chat rows match on the strict key. The run does keep the correction (filler A at 60% `superseded`). The later “both fillers at 60%” line stays `unverified`: the maintenance report agrees on the words, and its period is the work-order span, so the one-day chat line is not promoted. A 100-minute changeover on 8 October stays `unverified` beside a 30-minute claim on a different day. An undated “normal is 14” stays `unverified` rather than matching an empty period. The cover disagreement stays `disputed` on both sides, the unitless tank reading stays `incomplete`, the missing gas bill stays open, the batch counts that disagree with the packing export stay `disputed`, and the idle-line claim that the export contradicts stays `disputed`. Most of the rest of the conversation is skipped because the sentence is not one of those patterns. A lone `$600,000` is the same ambiguous thousands shape as `19,896`, so that annual estimate is not stored.
 
 Handwriting is kept only when the page OCR already produced a line that parses. On this scan the timer note did. A fainter note would be dropped, and the printed report would still be `read`.
 

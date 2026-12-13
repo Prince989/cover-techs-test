@@ -247,7 +247,7 @@ def parse_bill_text(text: str, source: str, place_prefix: str = "bill") -> list[
     add("elec.night.current_kwh", registers["night"]["current"], "kWh", energy_status, "night current")
     add("elec.night.delta_kwh", registers["night"]["delta"], "kWh", energy_status, "night delta")
     add("elec.night.read_type", registers["night"]["type"], "", "verified", "night read type")
-    add("elec.demand.kw", demand_kw, "kW", "verified", "maximum demand")
+    add("elec.demand.kw", demand_kw, "kW", demand_status, "maximum demand")
     add("elec.demand.read_type", demand_type, "", "verified", "demand read type")
     money_place = currency_note or "amount"
     add("elec.rate.day", day_rate, f"{currency}/kWh", "verified", "day rate")

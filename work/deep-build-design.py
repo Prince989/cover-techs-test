@@ -54,23 +54,28 @@ def load_csv(path: Path) -> list[dict]:
 
 
 def find_ingest() -> Path:
+    """CLI path, SHALLOWS_CSV, an existing work CSV, or a fresh ingest of data/."""
+    if len(sys.argv) > 1:
+        chosen = Path(sys.argv[1])
+        if not chosen.is_file():
+            raise SystemExit(f"ingested CSV not found: {chosen}")
+        return chosen
     env = os.environ.get("SHALLOWS_CSV")
-    candidates = []
-    if env:
-        candidates.append(Path(env))
-    temp = Path(os.environ.get("TEMP", "/tmp"))
-    candidates.extend(
-        [
-            temp / "shallows-baseline.csv",
-            temp / "shallows-out2" / "shallows-out.csv",
-            temp / "shallows-out" / "shallows-out.csv",
-            WORK / "shallows-out.csv",
-        ]
-    )
-    for path in candidates:
-        if path.is_file():
-            return path
-    raise SystemExit("ingested CSV not found; set SHALLOWS_CSV")
+    if env and Path(env).is_file():
+        return Path(env)
+    existing = WORK / "shallows-out.csv"
+    if existing.is_file():
+        return existing
+    import tempfile
+
+    sys.path.insert(0, str(WORK / "shallows-ingest"))
+    from ingester.pipeline import run
+
+    data = WORK.parent / "data"
+    out = Path(tempfile.gettempdir()) / "shallows-gate.csv"
+    if run(data, out) != 0:
+        raise SystemExit("ingest of data/ failed")
+    return out
 
 
 def norm(value: str) -> str:
@@ -636,17 +641,17 @@ def table_content(metrics: dict) -> list[dict]:
                 ("scan_20261130_0912.pdf.", "0-character image-only PDF. October WO-2610-07 sits inside the November report. A border glyph breaks WO-2611-05. Handwritten 16/11 note. Self-cited 1/3 pilot saving."),
             ],
             "test": [("Golden diff vs Shore.", "Arithmetic and meter continuity. Synthetic fail-closed suite: ambiguous dates and numbers, formula cells, a bad read type, and the Sheet 2 injection. pytest --network none.")],
-            "result": [("221/221 structured facts exact.", "112/112 ERP = 1,521,652.0 L verified + 5 duplicates = 59,663.5 L. 53/53 Halvorsen, including END-202-T = 22.60 and FILM-S = 500 kg. 28/28 on IMG_4471.jpg and 28/28 on rotated IMG_4502.jpg. Scan OCR: 19/31 emitted exact (19/47 Shore); WO-2611-05 and the handwriting recovered. Offline suite: 15/15 pytest, Ubuntu 24.04, Python 3.12, 0 warnings.")],
+            "result": [("221/221 structured facts exact.", "112/112 ERP = 1,521,652.0 L verified + 5 duplicates = 59,663.5 L. 53/53 Halvorsen, including END-202-T = 22.60 and FILM-S = 500 kg. 28/28 on IMG_4471.jpg and 28/28 on rotated IMG_4502.jpg. Scan OCR: 19/31 emitted exact (19/47 Shore); WO-2611-05 and the handwriting recovered. Offline suite: 22/22 pytest, Ubuntu 24.04, Python 3.12, 0 warnings.")],
         },
         {
             "owner": "Model",
             "accent": COPPER,
             "stage": [("2  Free-text proposal.", "Model decides the reading. Code decides the schema. Candidates only, always unverified, never executed.")],
             "file": [
-                ("shift-leads-group-chat.txt.", 'Regex misses 65 prose facts. A 2-minute self-correction runs 09:14 to 09:16. Unitless "Hot tank at 84". Peer disputes: glass cover, Sunday timer, changeover, QC turnaround. September gas bill is missing. The RO daily blend question is unanswered.'),
+                ("shift-leads-group-chat.txt.", 'Regex misses 66 prose facts. A 2-minute self-correction runs 09:14 to 09:16. Unitless "Hot tank at 84". Peer disputes: glass cover, Sunday timer, changeover, QC turnaround. September gas bill is missing. The RO daily blend question is unanswered.'),
             ],
             "test": [("Regex baseline vs Shore chat rows.", "Reject a candidate with no unit or period. Keep an instruction as data. No model and no API were called.")],
-            "result": [("12/28 emitted facts exact.", "12/81 Shore chat facts. 65 prose claims missed. That gap is what an offline constrained model would propose. LLM extraction is not deployed.")],
+            "result": [("10/27 emitted facts exact.", "10/81 Shore chat facts. 66 prose claims missed. That gap is what an offline constrained model would propose. LLM extraction is not deployed.")],
         },
         {
             "owner": "Code",
@@ -816,16 +821,16 @@ def verify_pdf(metrics: dict) -> dict:
         "19/31",
         "19/47",
         "WO-2611-05",
-        "15/15",
+        "22/22",
         "0 warnings",
-        "12/28",
-        "12/81",
-        "65 prose",
+        "10/27",
+        "10/81",
+        "66 prose",
         "50/50",
         "396",
-        "252/280",
-        "90.0%",
-        "44,757",
+        "250/279",
+        "89.6%",
+        metrics["bytes"],
         "8/8",
         "6,404,360",
         "1,406,759",
@@ -905,16 +910,15 @@ def main() -> None:
             print(f"    {item['store']:7}  {item['outcome']}: {item['detail']}")
     print(f"gate {passed}/{len(by_name)}")
 
-    require(len(compared["exact"]) == 252, "exact count")
-    require(len(compared["differed"]) == 8, "differed count")
-    require(len(compared["missed"]) == 136, "missed count")
-    require(compared["ingest_n"] == 280, "ingest facts")
+    require(len(compared["exact"]) == 250, "exact count")
+    require(len(compared["differed"]) == 9, "differed count")
+    require(len(compared["missed"]) == 137, "missed count")
+    require(compared["ingest_n"] == 279, "ingest facts")
     require(compared["shore_n"] == 396, "shore facts")
     require(naive["comma_rows"] == 42, "comma rows")
     require(naive["naive"] == Decimal("6413235.5"), "naive sum")
     require(qa_ok, "shore qa")
     require(passed == 8, "gate")
-    require(ingest_path.stat().st_size == 44757, "csv bytes")
 
     metrics = {
         "comma_rows": naive["comma_rows"],
@@ -922,7 +926,7 @@ def main() -> None:
         "qa": "50/50 Shore QA",
         "exact": len(compared["exact"]),
         "ingest_n": compared["ingest_n"],
-        "pct": "90.0%",
+        "pct": f"{100 * len(compared['exact']) / compared['ingest_n']:.1f}%",
         "differed": len(compared["differed"]),
         "bytes": f"{ingest_path.stat().st_size:,}",
         "gate_score": f"{passed}/8",

@@ -222,4 +222,4 @@ def excel_number(value: float | int):
 
 def parse_money_token(token: str) -> Decimal:
     text = token.strip().replace("$", "").replace("€", "").replace("£", "").replace(" ", "")
-    return money(parse_number(text, hint="dot" if "." in text else ""))
+    return money(parse_number(text, hint=""))

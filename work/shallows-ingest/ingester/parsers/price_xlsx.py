@@ -67,8 +67,6 @@ def _dot_decimal_column(ws, header_row: int, price_col: int, merges: dict) -> bo
         value, _place = _cell(ws, row, price_col, merges)
         if isinstance(value, float) and not float(value).is_integer():
             return True
-        if isinstance(value, str) and re.search(r"\d\.\d", value):
-            return True
     return False
 
 

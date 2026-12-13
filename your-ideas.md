@@ -1,0 +1,14 @@
+# Ideas for Lumera Drinks and this pack
+
+## What I would do next for Lumera Drinks
+
+- **Fix the inputs upstream before throwing more AI at them.** Locking the ERP packing export to one date and decimal format (and enforcing a unique production order ID) would eliminate the mixed-locale rows and the 5 duplicated batches (59,663.5 L) at the source instead of catching them after export. Same for electricity: pulling Kestrin's monthly PDF/CSV statement directly beats OCRing rotated phone photos, and a cheap sub-meter or pulse logger on the hot-water tank and main panel would settle the night load (~317.3 kW) and the Sunday timer argument with actual readings instead of chat messages.
+- **Add two small reference tables the plant is currently missing.** Right now there is no mapping between Halvorsen packaging SKUs (`CAN-330-B`, `PRE-38-15`) and ERP finished-goods codes (`CL-C33`, `CL-P15`), so a price change cannot automatically roll into per-litre cost for Tomas and Dario. Recording blend date alongside packing posting date (plus buffer-tank level) would also explain days like 17 November, where ERP posted 119,371.0 L while RO permeate was down to 2.5 m3/h.
+- **Run a short weekly sign-off loop on open items.** Instead of letting `disputed`, `incomplete`, and `refused` rows pile up, send each person only their own open items once a week (Tomas: September gas bill and unsigned Halvorsen prices; Imre: daily blend volume and Sunday timer; Nell: glass cover target; Sana: unit for "Hot tank at 84"). A brief reply appends a resolution row to the log.
+- **Put a small local model strictly behind the existing gates.** Deterministic code already gets 221/221 exact on the structured files, while regex only catches 10/81 chat facts. Running a small quantized local model (7B–14B on plant hardware) constrained to emit `unverified` candidate rows would close most of the 66 missed chat claims with zero API cost and no plant data leaving the building.
+
+## How to improve this take-home pack
+
+- **Clarify the bare `$` rule.** `IMG_4471.jpg`, `IMG_4502.jpg`, and Halvorsen Sheet 2 print `$` without `USD`, while Sheet 1 writes "US dollars". Stating whether a strict parser should infer `USD` from the folder or refuse bare `$` would remove an unnecessary edge-case guess.
+- **Add an export timestamp to `ERP_export_packing_Nov2026.csv`.** Every other file in `data/` has an explicit document or message date; for the ERP export, I had to assume Friday 2026-11-27 (the last posting date) as the arrival date in the weekly replay.
+- **Keep the rest of the traps as they are.** Combining a rotated photo with `E` flags, merged cells (`D9:D10`), an unsigned Sheet 2 prompt injection, and peer-vs-record disputes tests real failure modes much better than clean synthetic benchmarks.

@@ -6,7 +6,7 @@ A fact describes one measurement. A file row describes whether that document cou
 
 | Status | When it is used |
 | --- | --- |
-| verified | An authoritative record (meter, packing export, signed or non-override price list, printed report) and the arithmetic or the cross-check holds. A chat line with the same value and period is upgraded to verified. |
+| verified | An authoritative record (meter, packing export, signed price list, printed report) and the arithmetic or the cross-check holds. A chat line with the same value and period is upgraded to verified. |
 | estimated | A meter reading marked E, and every energy figure that depends on it: current reads, deltas, energy quantities, energy amounts, total kWh, total amount. A previous read stays estimated until it matches an earlier verified closing read for the same meter. A stated annual cost that the speaker marks as approximate is estimated. |
 | unverified | A chat or handwritten claim that names a number and a unit, with no authoritative row to confirm or contradict it. |
 | disputed | Peers disagree (cover, changeover, Sunday timer, filler speed), or a claim conflicts with a meter, the packing export, or a printed report. The authoritative row stays verified. An instruction to ignore an earlier price list is stored as disputed data and is not applied. |

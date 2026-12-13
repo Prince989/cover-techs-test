@@ -697,12 +697,13 @@ def test_peer_period_night_and_zero_batches():
 
 
 def test_demand_estimate_unsigned_sheet_and_ambiguous_decimal(tmp_path: Path):
-    from ingester.locale_parse import column_hint
+    from ingester.locale_parse import column_hint, parse_money_token
     from ingester.parsers.bill_image import parse_bill_text
     from ingester.parsers.price_xlsx import parse_workbook
 
     demanded = parse_bill_text(BILL.replace("10 kW R", "10 kW E"), "demand.jpg")
     by_name = {row["fact"]: row for row in demanded}
+    assert by_name["elec.demand.kw"]["status"] == "estimated"
     assert by_name["elec.charge.demand.quantity_kw"]["status"] == "estimated"
     assert by_name["elec.charge.demand.amount_usd"]["status"] == "estimated"
     assert by_name["elec.total_usd"]["status"] == "estimated"
@@ -753,6 +754,8 @@ def test_demand_estimate_unsigned_sheet_and_ambiguous_decimal(tmp_path: Path):
 
     with pytest.raises(Refuse, match="ambiguous"):
         parse_number("1.250")
+    with pytest.raises(Refuse, match="ambiguous"):
+        parse_money_token("$1.250")
     with pytest.raises(Refuse, match="ambiguous"):
         parse_number("368.659")
     assert column_hint(["1.250"]) == ""
