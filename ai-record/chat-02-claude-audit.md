@@ -1,8 +1,8 @@
 # Lumera Drinks take-home — read-only audit
 
-**Tool / environment:** Claude (source label `claude`), read-only. The reply notes scratch output under `%TEMP%` only. It opens with a third-party usage-limit error, then the finished audit.
+**Tool / environment:** Claude (source label `claude`), read-only. The reply notes scratch output under `%TEMP%` only.
 
-**Model:** Not named beyond this Claude session. The error text says to switch to Gemini or wait for the limit to reset.
+**Model:** Not named beyond this Claude session.
 
 **Scope:** Independent read-only review of Depths 1–4 in `work/` before the Come ashore files (`README.md`, `owner-note.md`, `hand-over/`, `your-ideas.md`) were written.
 

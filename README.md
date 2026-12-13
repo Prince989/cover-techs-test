@@ -18,6 +18,6 @@ That run: 22/22 pytest, 50/50 Shore QA, 8/8 query gate. Week 49 emitted 279 fact
 - `work/` — Shore through Open sea. The first line of `work/README.md` is the ingest command above. Shore is `shore-facts.csv`, `shore-statuses.md`, and `shore-spec-review.md`. Shallows is `shallows-notes.md` and `shallows-ingest/`. Deep water is `deep-design.pdf`. Open sea is `open-memory.md` and `open-replay-log.csv`.
 - `hand-over/README.md` — for the interaction designer. The first line is where we stopped, then what the assistant may say, what it must not say, and the test results.
 - `owner-note.md` — a note to Dario in plain language, under 200 words.
-- `ai-record/`  full AI chat logs (`chat-01-antigravity.md`, `chat-02-claude-audit.md`) and `how-i-used-ai.md`.
+- `ai-record/` — full AI chat logs (`chat-01-antigravity.md`, `chat-02-claude-audit.md`) and `how-i-used-ai.md`.
 - `your-ideas.md` — the two unscored questions in the brief (what else to do for this plant, and how to improve this pack).
 - `data/` — the six plant files, as received. `from-the-seat-before/` — the draft fact-store spec, as received.
